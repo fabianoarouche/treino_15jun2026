@@ -3,928 +3,408 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Treino V-Shape</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Treino de Fabiano</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
   :root {
-    --bg: #0a0a0b;
-    --surface: #131315;
-    --surface2: #1c1c1f;
-    --border: #242428;
-    --accent: #c8f54a;
-    --text: #e8e8e6;
-    --muted: #55555a;
-    --muted2: #88888f;
-    --push: #c8f54a;
-    --pull: #4af5c8;
-    --legs: #f5a04a;
-    --legs2: #f5c87a;
-    --arms: #c44af5;
-    --combo: #f54a7a;
-    --core: #4a8ff5;
-    --warm: #f5e04a;
+    --bg:#0a0a0b; --surface:#131315; --surface2:#1c1c1f; --border:#242428;
+    --text:#e8e8e6; --muted:#6a6a70; --muted2:#9a9aa2;
+    --push:#c8f54a; --pull:#4af5c8; --legs:#f5a04a; --arms:#c44af5;
+    --core:#4a8ff5; --lombar:#d47af5; --corrida:#f5e04a; --pant:#4af5c8; --firmeza:#f5d07a; --mob:#c44af5;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-  html, body { height: 100%; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
 
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Space Grotesk', sans-serif;
-    display: flex;
-    flex-direction: column;
-    max-width: 430px;
-    margin: 0 auto;
-    min-height: 100dvh;
+    background:var(--bg); color:var(--text);
+    font-family:'Space Grotesk',sans-serif;
+    max-width:430px; margin:0 auto; min-height:100dvh;
   }
 
-  /* ── HEADER ── */
-  .app-header {
-    padding: max(env(safe-area-inset-top), 20px) 16px 12px;
-    flex-shrink: 0;
-    border-bottom: 1px solid var(--border);
-  }
+  .app-header { padding:max(env(safe-area-inset-top),20px) 16px 12px; border-bottom:1px solid var(--border); }
+  .app-header h1 { font-size:26px; font-weight:700; letter-spacing:-0.02em; line-height:1.1; }
+  .app-header h1 em { color:var(--push); font-style:normal; }
+  .meta { display:flex; gap:14px; margin-top:8px; flex-wrap:wrap; }
+  .meta span { font-family:'Space Mono',monospace; font-size:12px; color:var(--muted2); }
+  .meta .focus { color:var(--push); }
 
-  .header-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-  }
+  .tabs { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; padding:10px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg); z-index:5; }
+  .tab { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:8px 2px; text-align:center; cursor:pointer; transition:all .18s ease; }
+  .tab .d { font-family:'Space Mono',monospace; font-size:12px; font-weight:700; line-height:1; }
+  .tab .n { font-size:11px; color:var(--muted2); margin-top:4px; line-height:1.2; }
+  .tab.active { background:var(--surface); border-color:currentColor; }
+  .tab.today::after { content:''; display:block; width:5px; height:5px; border-radius:50%; background:currentColor; margin:5px auto 0; }
 
-  .header-row h1 {
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
+  .panel { display:none; padding:0 12px 48px; }
+  .panel.active { display:block; }
 
-  .header-row h1 em { color: var(--accent); font-style: normal; }
+  .info { margin-top:12px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--c,var(--push)); border-radius:12px; padding:14px 16px; }
+  .info strong { font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; display:block; margin-bottom:6px; color:var(--c,var(--push)); }
+  .info p { font-size:14px; color:var(--muted2); line-height:1.6; }
 
-  .header-sub {
-    font-size: 13px;
-    color: var(--muted2);
-    font-family: 'Space Mono', monospace;
-    white-space: nowrap;
-  }
+  .sec { margin-top:12px; border-radius:14px; overflow:hidden; border:1px solid var(--border); }
+  .sec-label { padding:10px 16px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; background:var(--surface2); color:var(--c); border-bottom:1px solid var(--border); }
+  .ex { display:flex; align-items:flex-start; gap:10px; padding:13px 16px; border-top:1px solid var(--border); background:var(--surface); }
+  .ex:first-of-type { border-top:none; }
+  .num { font-family:'Space Mono',monospace; font-size:13px; color:var(--muted); min-width:22px; padding-top:3px; }
+  .info-col { flex:1; }
+  .name { font-size:17px; font-weight:600; line-height:1.25; }
+  .tip { display:block; font-size:14px; color:var(--muted2); margin-top:4px; line-height:1.4; }
+  .vol { font-family:'Space Mono',monospace; font-size:14px; color:var(--muted2); white-space:nowrap; padding-top:3px; }
+  .sec.tint .name { color:var(--c); }
 
-  .header-meta {
-    display: flex;
-    gap: 16px;
-    margin-top: 6px;
-  }
-
-  .header-meta span {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    color: var(--muted2);
-  }
-
-  .header-meta .focus { color: var(--accent); }
-
-  /* ── WEEK STRIP ── */
-  .week-strip {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    padding: 10px 10px;
-    flex-shrink: 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .w-day {
-    background: var(--surface2);
-    border-radius: 8px;
-    padding: 6px 2px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    border: 1px solid transparent;
-  }
-
-  .w-day.active { border-color: currentColor; }
-  .w-day .wd-name { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); }
-  .w-day .wd-cardio { font-size: 15px; line-height: 1; }
-  .w-day .wd-gym { font-size: 12px; font-weight: 700; line-height: 1.2; }
-  .w-day .wd-rest { font-size: 10px; color: var(--muted); }
-
-  /* ── TABS ── */
-  .tabs {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 4px;
-    padding: 8px 10px;
-    flex-shrink: 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .tab {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 2px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.18s ease;
-  }
-
-  .tab .tab-letter {
-    font-family: 'Space Mono', monospace;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .tab .tab-name {
-    font-size: 9px;
-    color: var(--muted2);
-    margin-top: 3px;
-    letter-spacing: 0.01em;
-  }
-
-  .tab.active { border-color: currentColor; }
-
-  .tab-a .tab-letter { color: var(--push); }
-  .tab-b .tab-letter { color: var(--legs); }
-  .tab-c .tab-letter { color: var(--pull); }
-  .tab-e .tab-letter { color: var(--legs2); }
-  .tab-d .tab-letter { color: var(--arms); }
-  .tab-f .tab-letter { color: var(--combo); }
-
-  .tab-a.active { color: var(--push); background: rgba(200,245,74,0.07); }
-  .tab-b.active { color: var(--legs); background: rgba(245,160,74,0.07); }
-  .tab-c.active { color: var(--pull); background: rgba(74,245,200,0.07); }
-  .tab-e.active { color: var(--legs2); background: rgba(245,200,122,0.07); }
-  .tab-d.active { color: var(--arms); background: rgba(196,74,245,0.07); }
-  .tab-f.active { color: var(--combo); background: rgba(245,74,122,0.07); }
-
-  /* ── PANELS ── */
-  .panels { flex: 1; }
-
-  .panel { display: none; padding: 0 12px 40px; }
-  .panel.active { display: block; }
-
-  /* ── EXERCISE SECTION ── */
-  .ex-section {
-    margin-top: 10px;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-
-  .ex-section-label {
-    padding: 10px 16px;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    background: var(--surface2);
-  }
-
-  .exercise {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 12px 16px;
-    border-top: 1px solid var(--border);
-    background: var(--surface);
-  }
-
-  .ex-num {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    min-width: 20px;
-    padding-top: 3px;
-    flex-shrink: 0;
-  }
-
-  .ex-info { flex: 1; }
-
-  .ex-name {
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  .ex-tip {
-    display: block;
-    font-size: 13px;
-    color: var(--muted2);
-    margin-top: 4px;
-    line-height: 1.4;
-  }
-
-  .ex-vol {
-    font-family: 'Space Mono', monospace;
-    font-size: 14px;
-    color: var(--muted2);
-    white-space: nowrap;
-    padding-top: 3px;
-    flex-shrink: 0;
-  }
-
-  /* ── SECTION COLORS ── */
-  .sec-push .ex-section-label  { color: var(--push);  border-bottom: 1px solid rgba(200,245,74,0.2); }
-  .sec-pull .ex-section-label  { color: var(--pull);  border-bottom: 1px solid rgba(74,245,200,0.2); }
-  .sec-legs .ex-section-label  { color: var(--legs);  border-bottom: 1px solid rgba(245,160,74,0.2); }
-  .sec-legs2 .ex-section-label { color: var(--legs2); border-bottom: 1px solid rgba(245,200,122,0.2); }
-  .sec-arms .ex-section-label  { color: var(--arms);  border-bottom: 1px solid rgba(196,74,245,0.2); }
-  .sec-combo .ex-section-label { color: var(--combo); border-bottom: 1px solid rgba(245,74,122,0.2); }
-  .sec-core .ex-section-label  { color: var(--core);  border-bottom: 1px solid rgba(74,143,245,0.2); }
-  .sec-lombar .ex-section-label{ color: #d47af5;      border-bottom: 1px solid rgba(196,74,245,0.2); }
-  .sec-pant .ex-section-label  { color: var(--pull);  border-bottom: 1px solid rgba(74,245,200,0.2); }
-  .sec-firmeza .ex-section-label{ color: var(--warm); border-bottom: 1px solid rgba(245,224,74,0.2); }
-
-  .sec-core .ex-name   { color: #7ab4f5; }
-  .sec-lombar .ex-name { color: #d47af5; }
-  .sec-pant .ex-name   { color: #7af5d4; }
-  .sec-firmeza .ex-name{ color: #f5d07a; }
-  .sec-legs2 .ex-name  { color: var(--legs2); }
-  .sec-combo .ex-name  { color: var(--combo); }
-
-  /* ── DAY DIVIDER (for F) ── */
-  .day-divider {
-    margin: 16px 0 4px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .day-divider span {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .day-divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
+  .ex.tap { cursor:pointer; transition:background .15s; }
+  .ex.tap:active { background:var(--surface2); }
+  .ex.tap .name::after { content:' ▸'; font-size:13px; opacity:.55; }
+  .modal { position:fixed; inset:0; z-index:50; display:none; background:rgba(0,0,0,.72); align-items:flex-end; justify-content:center; }
+  .modal.open { display:flex; }
+  .sheet { width:100%; max-width:430px; background:var(--surface); border:1px solid var(--border); border-radius:20px 20px 0 0; padding:18px 16px max(env(safe-area-inset-bottom),18px); max-height:92dvh; overflow-y:auto; animation:up .22s ease; }
+  @keyframes up { from { transform:translateY(40px); opacity:0; } to { transform:none; opacity:1; } }
+  .sheet-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .sheet-head h2 { font-size:20px; line-height:1.2; font-weight:700; color:var(--c); }
+  .x { background:var(--surface2); border:1px solid var(--border); color:var(--text); width:36px; height:36px; border-radius:50%; font-size:18px; cursor:pointer; flex:none; }
+  .stage { margin-top:12px; background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:6px; }
+  .stage svg { width:100%; height:auto; display:block; }
+  .stage-note { font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); text-align:center; margin-top:4px; }
+  .cue { margin-top:12px; font-size:15px; line-height:1.55; color:var(--text); }
+  .cue b { color:var(--c); }
+  .links { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+  .links a { display:block; text-align:center; text-decoration:none; padding:13px 8px; border-radius:12px; font-size:14px; font-weight:600; background:var(--surface2); border:1px solid var(--border); color:var(--text); }
+  .links a:first-child { background:var(--c); color:#0a0a0b; border-color:var(--c); }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <div class="app-header">
-  <div class="header-row">
-    <h1>Treino de <em>Fabiano</em></h1>
-    <span class="header-sub">5 dias · jejum + força</span>
-  </div>
-  <div class="header-meta">
-    <span>📅 Início: 15 jun 2026</span>
-    <span class="focus">▲ Foco: Shape V</span>
+  <h1>Treino de <em>Fabiano</em></h1>
+  <div class="meta">
+    <span>📅 Início: 16 nov 2026</span>
+    <span class="focus">▲ Manter massa magra · Shape V</span>
   </div>
 </div>
 
-<!-- WEEK STRIP -->
-<div class="week-strip">
-  <div class="w-day active" style="color:var(--push); border-color:var(--push);">
-    <span class="wd-name">SEG</span>
-    <span class="wd-cardio">🚶</span>
-    <span class="wd-gym" style="color:var(--push);">A</span>
-  </div>
-  <div class="w-day active" style="color:var(--legs); border-color:var(--legs);">
-    <span class="wd-name">TER</span>
-    <span class="wd-cardio">🚶</span>
-    <span class="wd-gym" style="color:var(--legs);">B</span>
-  </div>
-  <div class="w-day active" style="color:var(--pull); border-color:var(--pull);">
-    <span class="wd-name">QUA</span>
-    <span class="wd-cardio">🚶</span>
-    <span class="wd-gym" style="color:var(--pull);">C</span>
-  </div>
-  <div class="w-day active" style="color:var(--legs2); border-color:var(--legs2);">
-    <span class="wd-name">QUI</span>
-    <span class="wd-cardio">🚶</span>
-    <span class="wd-gym" style="color:var(--legs2);">E</span>
-  </div>
-  <div class="w-day active" style="color:var(--arms); border-color:var(--arms);">
-    <span class="wd-name">SEX</span>
-    <span class="wd-cardio">🚶</span>
-    <span class="wd-gym" style="color:var(--arms);">D</span>
-  </div>
-  <div class="w-day">
-    <span class="wd-name">SÁB</span>
-    <span class="wd-cardio">🚶</span>
-    <span class="wd-rest">descanso</span>
-  </div>
-  <div class="w-day">
-    <span class="wd-name">DOM</span>
-    <span class="wd-cardio">🚶</span>
-    <span class="wd-rest">descanso</span>
-  </div>
-</div>
+<div class="tabs" id="tabs"></div>
+<div id="panels"></div>
 
-<!-- TABS -->
-<div class="tabs">
-  <div class="tab tab-a active" onclick="switchTab('a')">
-    <div class="tab-letter">A</div>
-    <div class="tab-name">Empurrar</div>
-  </div>
-  <div class="tab tab-b" onclick="switchTab('b')">
-    <div class="tab-letter">B</div>
-    <div class="tab-name">Pernas</div>
-  </div>
-  <div class="tab tab-c" onclick="switchTab('c')">
-    <div class="tab-letter">C</div>
-    <div class="tab-name">Puxar</div>
-  </div>
-  <div class="tab tab-e" onclick="switchTab('e')">
-    <div class="tab-letter">E</div>
-    <div class="tab-name">Acessório</div>
-  </div>
-  <div class="tab tab-d" onclick="switchTab('d')">
-    <div class="tab-letter">D</div>
-    <div class="tab-name">Braços</div>
-  </div>
-  <div class="tab tab-f" onclick="switchTab('f')">
-    <div class="tab-letter">F</div>
-    <div class="tab-name">E+D</div>
-  </div>
-</div>
 
-<!-- PANELS -->
-<div class="panels">
-
-  <!-- PANEL A -->
-  <div class="panel active" id="panel-a">
-    <div class="ex-section sec-push">
-      <div class="ex-section-label">Peitoral inferior — foco principal</div>
-      <div class="exercise">
-        <span class="ex-num">01</span>
-        <div class="ex-info">
-          <span class="ex-name">Paralelas (Foco Peito)</span>
-          <span class="ex-tip">Corpo inclinado p/ frente · âncora do peitoral inferior</span>
-        </div>
-        <span class="ex-vol">4×falha</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">02</span>
-        <div class="ex-info">
-          <span class="ex-name">Supino Declinado (Halter)</span>
-          <span class="ex-tip">Alongar no fundo · peitoral inferior</span>
-        </div>
-        <span class="ex-vol">3×10–12</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">03</span>
-        <div class="ex-info">
-          <span class="ex-name">Crucifixo Declinado (Cabo)</span>
-          <span class="ex-tip">Isolamento final do peitoral inferior</span>
-        </div>
-        <span class="ex-vol">3×12–15</span>
-      </div>
-    </div>
-    <div class="ex-section sec-push">
-      <div class="ex-section-label">Peitoral superior + interno</div>
-      <div class="exercise">
-        <span class="ex-num">04</span>
-        <div class="ex-info">
-          <span class="ex-name">Crucifixo Inclinado (Máquina)</span>
-          <span class="ex-tip">Porção superior do peitoral</span>
-        </div>
-        <span class="ex-vol">3×12</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">05</span>
-        <div class="ex-info">
-          <span class="ex-name">Crossover Inferior (Cabo baixo)</span>
-          <span class="ex-tip">Polia baixa · puxa de baixo p/ cima · superior interno</span>
-        </div>
-        <span class="ex-vol">3×12–15</span>
-      </div>
-    </div>
-    <div class="ex-section sec-push">
-      <div class="ex-section-label">Ombros · Tríceps</div>
-      <div class="exercise">
-        <span class="ex-num">06</span>
-        <div class="ex-info">
-          <span class="ex-name">Elev. Lateral + Desenvolvimento</span>
-          <span class="ex-tip">Bi-set · 10 de cada · sem descanso entre eles</span>
-        </div>
-        <span class="ex-vol">4×10+10</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">07</span>
-        <div class="ex-info">
-          <span class="ex-name">Tríceps Corda (Polia)</span>
-        </div>
-        <span class="ex-vol">3×12–15</span>
-      </div>
-    </div>
-    <div class="ex-section sec-lombar">
-      <div class="ex-section-label">Lombar</div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Extensão Lombar (Máquina)</span>
-          <span class="ex-tip">Eretores · amplitude controlada</span>
-        </div>
-        <span class="ex-vol">3×15</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Suspensão na Barra</span>
-          <span class="ex-tip">Descompressão dos discos · hérnia</span>
-        </div>
-        <span class="ex-vol">30–60s</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANEL B -->
-  <div class="panel" id="panel-b">
-    <div class="ex-section sec-core">
-      <div class="ex-section-label">Mobilidade — antes de carregar</div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Agachamento com Apoio</span>
-          <span class="ex-tip">Rack ou cadeira · quadril e tornozelo</span>
-        </div>
-        <span class="ex-vol">2×10</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Mobilização de Tornozelo em Pé</span>
-          <span class="ex-tip">Círculos e flexão · 1×10 cada lado</span>
-        </div>
-        <span class="ex-vol">1×10/lado</span>
-      </div>
-    </div>
-    <div class="ex-section sec-legs">
-      <div class="ex-section-label">Aquecimento de quadril</div>
-      <div class="exercise">
-        <span class="ex-num">01</span>
-        <div class="ex-info">
-          <span class="ex-name">Cadeira Adutora + Abdutora</span>
-          <span class="ex-tip">3×15 cada · ativa o quadril</span>
-        </div>
-        <span class="ex-vol">3×15</span>
-      </div>
-    </div>
-    <div class="ex-section sec-firmeza">
-      <div class="ex-section-label">Firmeza glúteo — sem volumizar</div>
-      <div class="exercise">
-        <span class="ex-num">02</span>
-        <div class="ex-info">
-          <span class="ex-name">Elevação Pélvica (Máquina)</span>
-          <span class="ex-tip">Carga leve · alta rep · endurece sem crescer</span>
-        </div>
-        <span class="ex-vol">3×20–25</span>
-      </div>
-    </div>
-    <div class="ex-section sec-legs">
-      <div class="ex-section-label">Quadríceps principal</div>
-      <div class="exercise">
-        <span class="ex-num">03</span>
-        <div class="ex-info">
-          <span class="ex-name">Leg Press Unilateral (Horizontal)</span>
-          <span class="ex-tip">Equilíbrio entre os lados · para antes da paralela</span>
-        </div>
-        <span class="ex-vol">4×8</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">04</span>
-        <div class="ex-info">
-          <span class="ex-name">Leg Press 45° (Bilateral)</span>
-          <span class="ex-tip">Carga máxima · pés altos · progressão de carga</span>
-        </div>
-        <span class="ex-vol">5×8–10</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">05</span>
-        <div class="ex-info">
-          <span class="ex-name">Cadeira Flexora Deitada</span>
-          <span class="ex-tip">Posterior de coxa · sem carga na coluna</span>
-        </div>
-        <span class="ex-vol">3×12</span>
-      </div>
-    </div>
-    <div class="ex-section sec-pant">
-      <div class="ex-section-label">Panturrilha — 1ª sessão</div>
-      <div class="exercise">
-        <span class="ex-num">06</span>
-        <div class="ex-info">
-          <span class="ex-name">Panturrilha Leg Press</span>
-          <span class="ex-tip">Gastrocnêmio · fibras rápidas</span>
-        </div>
-        <span class="ex-vol">4×12</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANEL C -->
-  <div class="panel" id="panel-c">
-    <div class="ex-section sec-pull">
-      <div class="ex-section-label">V-Shape · Bíceps largo · Ombro posterior</div>
-      <div class="exercise">
-        <span class="ex-num">01</span>
-        <div class="ex-info">
-          <span class="ex-name">Barra Fixa</span>
-          <span class="ex-tip">Pegada aberta · largura dorsal</span>
-        </div>
-        <span class="ex-vol">4×falha</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">02</span>
-        <div class="ex-info">
-          <span class="ex-name">Remada Baixa Supinada</span>
-          <span class="ex-tip">Palma p/ cima · espessura dorsal</span>
-        </div>
-        <span class="ex-vol">4×8–10</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">03</span>
-        <div class="ex-info">
-          <span class="ex-name">Crucifixo Inverso (Máquina)</span>
-          <span class="ex-tip">Isola ombro posterior · protege lombar</span>
-        </div>
-        <span class="ex-vol">4×12–15</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">04</span>
-        <div class="ex-info">
-          <span class="ex-name">Remada Alta (Cabo)</span>
-          <span class="ex-tip">Trapézio · fechar o V-shape</span>
-        </div>
-        <span class="ex-vol">3×12–15</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">05</span>
-        <div class="ex-info">
-          <span class="ex-name">Rosca Direta — Barra W aberta</span>
-          <span class="ex-tip">Largura + espessura do bíceps</span>
-        </div>
-        <span class="ex-vol">3×8–10</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">06</span>
-        <div class="ex-info">
-          <span class="ex-name">Rosca Alongada (Polia)</span>
-          <span class="ex-tip">De costas p/ o cabo · estica o bíceps</span>
-        </div>
-        <span class="ex-vol">3×12</span>
-      </div>
-    </div>
-    <div class="ex-section sec-lombar">
-      <div class="ex-section-label">Lombar + Bird Dog</div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Extensão Lombar (Máquina)</span>
-          <span class="ex-tip">Eretores · amplitude controlada</span>
-        </div>
-        <span class="ex-vol">3×15</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Bird Dog</span>
-          <span class="ex-tip">Multífido · estabilização vértebra a vértebra · hérnia</span>
-        </div>
-        <span class="ex-vol">3×10/lado</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANEL E -->
-  <div class="panel" id="panel-e">
-    <div class="ex-section sec-legs2">
-      <div class="ex-section-label">Pernas Acessório — 48h+ após B</div>
-      <div class="exercise">
-        <span class="ex-num">01</span>
-        <div class="ex-info">
-          <span class="ex-name">Cadeira Extensora</span>
-          <span class="ex-tip">Drop-set na última série</span>
-        </div>
-        <span class="ex-vol">3×12</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">02</span>
-        <div class="ex-info">
-          <span class="ex-name">Cadeira Flexora (Sentado)</span>
-          <span class="ex-tip">Controlar a descida</span>
-        </div>
-        <span class="ex-vol">4×10–12</span>
-      </div>
-    </div>
-    <div class="ex-section sec-pant">
-      <div class="ex-section-label">Panturrilha — 2ª e 3ª sessão</div>
-      <div class="exercise">
-        <span class="ex-num">03</span>
-        <div class="ex-info">
-          <span class="ex-name">Panturrilha em Pé (Máquina ou Smith)</span>
-          <span class="ex-tip">Gastrocnêmio · amplitude máxima · posição funcional</span>
-        </div>
-        <span class="ex-vol">4×12</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">04</span>
-        <div class="ex-info">
-          <span class="ex-name">Panturrilha Sentado (Máquina)</span>
-          <span class="ex-tip">Sóleo · fibras lentas · joelho dobrado</span>
-        </div>
-        <span class="ex-vol">3×15</span>
-      </div>
-    </div>
-    <div class="ex-section sec-core">
-      <div class="ex-section-label">Core — força sem volume</div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Prancha Abdominal</span>
-          <span class="ex-tip">Estabilização profunda · transverso</span>
-        </div>
-        <span class="ex-vol">3×45s</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Dead Bug</span>
-          <span class="ex-tip">Transverso e oblíquos · sem carga axial</span>
-        </div>
-        <span class="ex-vol">3×10/lado</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Hipopressivo</span>
-          <span class="ex-tip">Vácuo abdominal · cintura</span>
-        </div>
-        <span class="ex-vol">5 min</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANEL D -->
-  <div class="panel" id="panel-d">
-    <div class="ex-section sec-arms">
-      <div class="ex-section-label">Tríceps</div>
-      <div class="exercise">
-        <span class="ex-num">01</span>
-        <div class="ex-info">
-          <span class="ex-name">Tríceps Testa (Cabo ou Barra W)</span>
-          <span class="ex-tip">Pés no banco · protege a lombar</span>
-        </div>
-        <span class="ex-vol">4×10–12</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">02</span>
-        <div class="ex-info">
-          <span class="ex-name">Tríceps Francês (Cabo Cintura)</span>
-        </div>
-        <span class="ex-vol">4×12</span>
-      </div>
-    </div>
-    <div class="ex-section sec-arms">
-      <div class="ex-section-label">Bíceps + Antebraço</div>
-      <div class="exercise">
-        <span class="ex-num">03</span>
-        <div class="ex-info">
-          <span class="ex-name">Rosca Scott (Banco)</span>
-          <span class="ex-tip">Pegada fechada · pico do bíceps</span>
-        </div>
-        <span class="ex-vol">3×10–12</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">04</span>
-        <div class="ex-info">
-          <span class="ex-name">Rosca Martelo — Corda (Polia)</span>
-          <span class="ex-tip">Pegada neutra · abre a corda no topo · braquial</span>
-        </div>
-        <span class="ex-vol">4×10</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">05</span>
-        <div class="ex-info">
-          <span class="ex-name">Rosca Inversa (Barra V)</span>
-          <span class="ex-tip">Semi-pronação · mais carga · antebraço</span>
-        </div>
-        <span class="ex-vol">3×12–15</span>
-      </div>
-    </div>
-    <div class="ex-section sec-arms">
-      <div class="ex-section-label">Punho e Antebraço</div>
-      <div class="exercise">
-        <span class="ex-num">06</span>
-        <div class="ex-info">
-          <span class="ex-name">Adução de Punho (Halter)</span>
-          <span class="ex-tip">Flexão ulnar · antebraço interno</span>
-        </div>
-        <span class="ex-vol">3×15</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">07</span>
-        <div class="ex-info">
-          <span class="ex-name">Abdução de Punho (Halter)</span>
-          <span class="ex-tip">Extensão ulnar · antebraço externo</span>
-        </div>
-        <span class="ex-vol">3×15</span>
-      </div>
-    </div>
-    <div class="ex-section sec-lombar">
-      <div class="ex-section-label">Lombar + Finalizar</div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Extensão Lombar (Máquina)</span>
-          <span class="ex-tip">Eretores · fechar o treino</span>
-        </div>
-        <span class="ex-vol">3×15</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Hipopressivo</span>
-          <span class="ex-tip">Vácuo abdominal · cintura · fechar a semana</span>
-        </div>
-        <span class="ex-vol">5 min</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANEL F (E + D) -->
-  <div class="panel" id="panel-f">
-    <div class="day-divider">
-      <span style="color:var(--legs2);">E — Pernas Acessório</span>
-    </div>
-    <div class="ex-section sec-legs2">
-      <div class="ex-section-label">Isoladores de perna</div>
-      <div class="exercise">
-        <span class="ex-num">01</span>
-        <div class="ex-info">
-          <span class="ex-name">Cadeira Extensora</span>
-          <span class="ex-tip">Drop-set na última série</span>
-        </div>
-        <span class="ex-vol">3×12</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">02</span>
-        <div class="ex-info">
-          <span class="ex-name">Cadeira Flexora (Sentado)</span>
-          <span class="ex-tip">Controlar a descida</span>
-        </div>
-        <span class="ex-vol">4×10–12</span>
-      </div>
-    </div>
-    <div class="ex-section sec-pant">
-      <div class="ex-section-label">Panturrilha — 2ª e 3ª sessão</div>
-      <div class="exercise">
-        <span class="ex-num">03</span>
-        <div class="ex-info">
-          <span class="ex-name">Panturrilha em Pé (Máquina ou Smith)</span>
-          <span class="ex-tip">Gastrocnêmio · amplitude máxima</span>
-        </div>
-        <span class="ex-vol">4×12</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">04</span>
-        <div class="ex-info">
-          <span class="ex-name">Panturrilha Sentado (Máquina)</span>
-          <span class="ex-tip">Sóleo · fibras lentas · joelho dobrado</span>
-        </div>
-        <span class="ex-vol">3×15</span>
-      </div>
-    </div>
-    <div class="ex-section sec-core">
-      <div class="ex-section-label">Core — força sem volume</div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Prancha Abdominal</span>
-          <span class="ex-tip">Estabilização profunda · transverso</span>
-        </div>
-        <span class="ex-vol">3×45s</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Dead Bug</span>
-          <span class="ex-tip">Transverso e oblíquos · sem carga axial</span>
-        </div>
-        <span class="ex-vol">3×10/lado</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Hipopressivo</span>
-          <span class="ex-tip">Vácuo abdominal · cintura</span>
-        </div>
-        <span class="ex-vol">5 min</span>
-      </div>
-    </div>
-
-    <div class="day-divider" style="margin-top:20px;">
-      <span style="color:var(--arms);">D — Braços</span>
-    </div>
-    <div class="ex-section sec-arms">
-      <div class="ex-section-label">Tríceps</div>
-      <div class="exercise">
-        <span class="ex-num">05</span>
-        <div class="ex-info">
-          <span class="ex-name">Tríceps Testa (Cabo ou Barra W)</span>
-          <span class="ex-tip">Pés no banco · protege a lombar</span>
-        </div>
-        <span class="ex-vol">4×10–12</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">06</span>
-        <div class="ex-info">
-          <span class="ex-name">Tríceps Francês (Cabo Cintura)</span>
-        </div>
-        <span class="ex-vol">4×12</span>
-      </div>
-    </div>
-    <div class="ex-section sec-arms">
-      <div class="ex-section-label">Bíceps + Antebraço</div>
-      <div class="exercise">
-        <span class="ex-num">07</span>
-        <div class="ex-info">
-          <span class="ex-name">Rosca Scott (Banco)</span>
-          <span class="ex-tip">Pegada fechada · pico do bíceps</span>
-        </div>
-        <span class="ex-vol">3×10–12</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">08</span>
-        <div class="ex-info">
-          <span class="ex-name">Rosca Martelo — Corda (Polia)</span>
-          <span class="ex-tip">Pegada neutra · abre a corda no topo · braquial</span>
-        </div>
-        <span class="ex-vol">4×10</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">09</span>
-        <div class="ex-info">
-          <span class="ex-name">Rosca Inversa (Barra V)</span>
-          <span class="ex-tip">Semi-pronação · mais carga · antebraço</span>
-        </div>
-        <span class="ex-vol">3×12–15</span>
-      </div>
-    </div>
-    <div class="ex-section sec-arms">
-      <div class="ex-section-label">Punho e Antebraço</div>
-      <div class="exercise">
-        <span class="ex-num">10</span>
-        <div class="ex-info">
-          <span class="ex-name">Adução de Punho (Halter)</span>
-          <span class="ex-tip">Flexão ulnar · antebraço interno</span>
-        </div>
-        <span class="ex-vol">3×15</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">11</span>
-        <div class="ex-info">
-          <span class="ex-name">Abdução de Punho (Halter)</span>
-          <span class="ex-tip">Extensão ulnar · antebraço externo</span>
-        </div>
-        <span class="ex-vol">3×15</span>
-      </div>
-    </div>
-    <div class="ex-section sec-lombar">
-      <div class="ex-section-label">Lombar + Finalizar</div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Extensão Lombar (Máquina)</span>
-          <span class="ex-tip">Eretores · fechar o treino</span>
-        </div>
-        <span class="ex-vol">3×15</span>
-      </div>
-      <div class="exercise">
-        <span class="ex-num">○</span>
-        <div class="ex-info">
-          <span class="ex-name">Hipopressivo</span>
-          <span class="ex-tip">Vácuo abdominal · cintura · fechar a semana</span>
-        </div>
-        <span class="ex-vol">5 min</span>
-      </div>
-    </div>
-  </div>
-
-</div>
-
+<div class="modal" id="modal"><div class="sheet" id="sheet">
+  <div class="sheet-head"><h2 id="m-title"></h2><button class="x" id="m-x" aria-label="Fechar">✕</button></div>
+  <div class="stage"><svg id="m-svg" viewBox="0 0 240 170"></svg><div class="stage-note">esquema animado do movimento</div></div>
+  <div class="cue" id="m-cue"></div>
+  <div class="links"><a id="m-yt" target="_blank" rel="noopener">▶ Vídeo (YouTube)</a><a id="m-gif" target="_blank" rel="noopener">🔍 Buscar GIF</a></div>
+</div></div>
 <script>
-  function switchTab(id) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.querySelector('.tab-' + id).classList.add('active');
-    document.getElementById('panel-' + id).classList.add('active');
-  }
-</script>
+const C = { push:'#c8f54a', pull:'#4af5c8', legs:'#f5a04a', arms:'#c44af5', core:'#4a8ff5', lombar:'#d47af5', corrida:'#f5e04a', pant:'#4af5c8', firmeza:'#f5d07a', mob:'#c44af5' };
 
+// ex: [nome, dica, volume]
+const DAYS = [
+  { key:'seg', d:'SEG', n:'Sup A 🏃', color:C.push, dow:1,
+    box:['Superior A · Empurrar','Foco no peitoral inferior. Cargas em ~85–90% na 1a semana, 1–2 reps sobrando nos básicos e perto da falha nos isoladores. Corrida moderada depois do treino, sem forçar: amanhã é perna pesada.'],
+    secs:[
+      { t:'Peitoral inferior — foco principal', c:'push', ex:[
+        ['Paralelas (foco peito)','Corpo inclinado p/ frente · pegada aberta','4×máx'],
+        ['Supino Declinado (Halter)','Alongar no fundo','3×10–12'],
+        ['Crucifixo Declinado (Cabo)','Isolamento do peitoral inferior','3×12–15'] ]},
+      { t:'Peitoral superior + interno', c:'push', ex:[
+        ['Crucifixo Inclinado (Máquina)','Porção superior do peitoral','3×12'],
+        ['Crossover Inferior (Cabo baixo)','Puxa de baixo p/ cima · superior interno','3×12–15'] ]},
+      { t:'Ombros + tríceps', c:'push', ex:[
+        ['Elev. Lateral + Desenvolvimento','Bi-set · 10 de cada · sem descanso entre eles','4×10+10'],
+        ['Tríceps Corda (Polia)','','3×12–15'] ]},
+      { t:'Lombar', c:'lombar', mark:true, ex:[
+        ['Extensão Lombar (Máquina)','Eretores · amplitude controlada','3×15'],
+        ['Suspensão na Barra','Descompressão dos discos · hérnia','2×45s'] ]},
+      { t:'Corrida — depois do treino', c:'corrida', mark:true, ex:[
+        ['Corrida Moderada','Ritmo de esforço médio · não vá forte, amanhã é perna','20–25 min'] ]}
+    ]},
+  { key:'ter', d:'TER', n:'Inf A', color:C.legs, dow:2,
+    box:['Inferior A · Quadríceps','Dia de perna mais pesado. Sempre para antes da paralela. Cargas em ~85–90% na 1a semana e progressão de carga a cada semana. Sem corrida hoje.'],
+    secs:[
+      { t:'Mobilidade — antes de carregar', c:'mob', mark:true, ex:[
+        ['Agachamento com Apoio','Rack ou cadeira · quadril e tornozelo','2×10'],
+        ['Mobilização de Tornozelo em Pé','Círculos e flexão','1×10/lado'] ]},
+      { t:'Aquecimento + firmeza do glúteo', c:'firmeza', ex:[
+        ['Cadeira Adutora + Abdutora','Ativa o quadril','3×15'],
+        ['Elevação Pélvica (Máquina)','Carga leve · alta rep · firma sem volumizar','3×20–25'] ]},
+      { t:'Quadríceps', c:'legs', ex:[
+        ['Leg Press Horizontal (Bilateral)','Pés altos · encosto mais vertical · pesado · para antes da paralela · progressão de carga','4×8–10'],
+        ['Agachamento (Livre ou Smith)','Até o paralelo, antes da lombar arredondar · caixa de referência · subir carga em passos curtos','3×8–10'],
+        ['Leg Press Unilateral (Horizontal)','Equilíbrio entre os lados · para antes da paralela','3×8'],
+        ['Cadeira Extensora','Drop-set na última série','3×12'],
+        ['Cadeira Flexora (Sentado)','Posterior · alongado · controle total · sem carregar a coluna','3×10–12'] ]},
+      { t:'Panturrilha — 1a sessão', c:'pant', ex:[
+        ['Panturrilha Leg Press','Gastrocnêmio · amplitude total','4×12'] ]}
+    ]},
+  { key:'qua', d:'QUA', n:'Sup B 🏃', color:C.pull, dow:3,
+    box:['Superior B · Puxar','Barra fixa volta hoje: 1a semana com ~80% das reps que você fazia e descida lenta. Faça uma série de aquecimento. Se o ombro reclamar, comece com Australian Pull-Up. Corrida moderada depois do treino.'],
+    secs:[
+      { t:'V-shape — dorsal', c:'pull', ex:[
+        ['Barra Fixa Aberta','Pegada larga · descida em 3s','4×máx'],
+        ['Remada Baixa Supinada','Palma p/ cima · espessura dorsal','4×8–10'],
+        ['Crucifixo Inverso (Máquina)','Ombro posterior · protege a lombar','4×12–15'],
+        ['Remada Alta (Cabo)','Trapézio · fechar o V','3×12–15'] ]},
+      { t:'Bíceps', c:'pull', ex:[
+        ['Rosca Direta — Barra W aberta','Largura + espessura','3×8–10'],
+        ['Rosca Alongada (Polia)','De costas p/ o cabo · estica o bíceps','3×12'] ]},
+      { t:'Lombar + estabilização', c:'lombar', mark:true, ex:[
+        ['Extensão Lombar (Máquina)','Eretores','3×15'],
+        ['Bird Dog','Segura 3s no topo · multífido · hérnia','3×10/lado'] ]},
+      { t:'Corrida — depois do treino', c:'corrida', mark:true, ex:[
+        ['Corrida Moderada','Ritmo de esforço médio · pode alongar o tempo aos poucos','25–30 min'] ]}
+    ]},
+  { key:'qui', d:'QUI', n:'Corrida', color:C.corrida, dow:4,
+    box:['Corrida de desafio','Sem musculação. É o dia de empurrar o limite: cai 2 dias depois do Inferior A e antes do Inferior B, que é mais leve. Hoje: 2,5 km correndo + 2,5 km andando. Meta: 5 km contínuos.'],
+    secs:[
+      { t:'Corrida — rumo aos 5 km contínuos', c:'corrida', mark:true, ex:[
+        ['Aquecimento','Caminhada rápida + mobilidade de quadril','5 min'],
+        ['Blocos de corrida / caminhada','Aumente o bloco de corrida a cada semana, mantendo 1 min de caminhada entre eles','~5 km'],
+        ['Desaceleração','Caminhada até a frequência cardíaca baixar','5 min'] ]},
+      { t:'Regra de progressão', c:'core', mark:true, ex:[
+        ['Até +10% por semana','Distância ou tempo · confirme a progressão com a fisioterapeuta','—'] ]}
+    ]},
+  { key:'sex', d:'SEX', n:'Inf B', color:C.legs, dow:5,
+    box:['Inferior B · Posterior, panturrilha e core','Mais curto (~40 min). Quadríceps entra só como volume complementar. Panturrilha pela 2a e 3a vez na semana, 72h depois da terça.'],
+    secs:[
+      { t:'Posterior de coxa', c:'legs', ex:[
+        ['Cadeira Flexora Deitada','Controlar a descida · sem carga na coluna','4×10–12'],
+        ['Cadeira Flexora (Sentado)','Se sentir pinçar no quadril, troque por mais 1 série da deitada','3×10–12'] ]},
+      { t:'Quadríceps — complementar', c:'legs', ex:[
+        ['Cadeira Extensora','Série extra · controle total, sem tranco (ou step-up em caixa baixa com halteres leves)','3×12'] ]},
+      { t:'Panturrilha — 2a e 3a sessão', c:'pant', ex:[
+        ['Panturrilha em Pé (Máquina ou Smith)','Gastrocnêmio · amplitude máxima','4×12'],
+        ['Panturrilha Sentado (Máquina)','Sóleo · joelho dobrado','3×15'] ]},
+      { t:'Core — força sem volume', c:'core', mark:true, ex:[
+        ['Prancha Abdominal','Estabilização profunda','3×45s'],
+        ['Dead Bug','Transverso e oblíquos · sem carga axial','3×10/lado'],
+        ['Hipopressivo','Vácuo abdominal · cintura','5 min'] ]}
+    ]},
+  { key:'sab', d:'SÁB', n:'Sup C', color:C.arms, dow:6,
+    box:['Superior C · Ombros, costas leve e braços','Sessão mais curta (~45 min). Complementa o shape em V e fecha a semana de braços e antebraço.'],
+    secs:[
+      { t:'Ombros + costas leve', c:'arms', ex:[
+        ['Elevação Lateral (Cabo, unilateral)','Tensão constante · sem balançar','4×12–15'],
+        ['Puxada Frontal Aberta (Polia)','Largura dorsal · sem falha','3×10–12'] ]},
+      { t:'Tríceps + bíceps', c:'arms', ex:[
+        ['Tríceps Testa (Cabo ou Barra W)','Pés no banco · protege a lombar','4×10–12'],
+        ['Rosca Scott (Banco)','Pegada fechada · pico do bíceps','3×10–12'],
+        ['Rosca Martelo — Corda (Polia)','Pegada neutra · abre a corda no topo','3×10–12'] ]},
+      { t:'Punho e antebraço', c:'arms', ex:[
+        ['Rosca Inversa (Barra V)','Semi-pronação · mais carga','3×12–15'],
+        ['Adução de Punho (Halter)','Flexão ulnar','3×15'],
+        ['Abdução de Punho (Halter)','Extensão ulnar','3×15'] ]},
+      { t:'Lombar + finalizar', c:'lombar', mark:true, ex:[
+        ['Extensão Lombar (Máquina)','Eretores · fechar o treino','3×15'],
+        ['Hipopressivo','Vácuo abdominal · cintura','5 min'] ]}
+    ]},
+  { key:'dom', d:'DOM', n:'Descanso', color:'#9a9aa2', dow:0,
+    box:['Descanso total','A recuperação é onde o músculo se mantém, ainda mais em déficit calórico.'],
+    secs:[],
+    extra:['Regras da fase (Monjaro)','Proteína: 1,6–2,2 g/kg por dia, comendo a proteína primeiro em cada refeição. Carga: continue progredindo em carga, não só em repetição. Se a força cair por 2 semanas seguidas, tire uma corrida antes de mexer na musculação. Ritmo de perda de peso combinado com o médico e um nutricionista.']}
+];
+
+const tabs = document.getElementById('tabs');
+const panels = document.getElementById('panels');
+const todayDow = new Date().getDay();
+
+DAYS.forEach(day => {
+  const t = document.createElement('div');
+  t.className = 'tab' + (day.dow === todayDow ? ' today' : '');
+  t.style.color = day.color;
+  t.dataset.key = day.key;
+  t.innerHTML = '<div class="d">' + day.d + '</div><div class="n">' + day.n + '</div>';
+  t.onclick = () => show(day.key);
+  tabs.appendChild(t);
+
+  const p = document.createElement('div');
+  p.className = 'panel';
+  p.id = 'panel-' + day.key;
+  let html = '<div class="info" style="--c:' + day.color + '"><strong>' + day.box[0] + '</strong><p>' + day.box[1] + '</p></div>';
+  let n = 0;
+  day.secs.forEach(s => {
+    const col = C[s.c];
+    html += '<div class="sec tint" style="--c:' + col + '"><div class="sec-label">' + s.t + '</div>';
+    s.ex.forEach(e => {
+      const mark = s.mark ? '○' : String(++n).padStart(2, '0');
+      html += '<div class="ex tap" data-name="' + e[0].replace(/"/g,'&quot;') + '" data-c="' + col + '"><span class="num">' + mark + '</span><div class="info-col"><span class="name">' + e[0] + '</span>' +
+              (e[1] ? '<span class="tip">' + e[1] + '</span>' : '') + '</div><span class="vol">' + e[2] + '</span></div>';
+    });
+    html += '</div>';
+  });
+  if (day.extra) {
+    html += '<div class="info" style="--c:' + C.push + '"><strong>' + day.extra[0] + '</strong><p>' + day.extra[1] + '</p></div>';
+  }
+  p.innerHTML = html;
+  panels.appendChild(p);
+});
+
+function show(key) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.key === key));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + key));
+  window.scrollTo(0, 0);
+}
+
+
+/* ===== Animações dos exercícios (esquemas) ===== */
+const L_ARM=19, L_LEG=30;
+const st=(w,extra={})=>Object.assign({H:[110,28],N:[110,42],S:[110,46],W:w,P:[110,86],A:[110,144]},extra);
+const pose=(H,N,S,W,P,A)=>({H,N,S,W,P,A});
+const ANIM = {
+ curl:{poses:[st([113,82]),st([126,52])],armHint:[-.3,1],tool:1},
+ curlCable:{poses:[st([113,82]),st([126,52])],armHint:[-.3,1],tool:1,cable:[160,146]},
+ lateral:{poses:[st([112,82]),st([146,44])],armHint:[0,1],tool:1},
+ lateralCable:{poses:[st([112,82]),st([146,44])],armHint:[0,1],tool:1,cable:[170,146]},
+ ohp:{poses:[st([112,82]),st([146,44]),st([112,4]),st([146,44])],armHint:[-.3,1],tool:1},
+ pushdown:{poses:[st([126,56]),st([118,82])],armHint:[-.5,1],cable:[134,6]},
+ upright:{poses:[st([116,84]),st([122,52])],armHint:[.2,-1],tool:1,cable:[150,146]},
+ skull:{poses:[pose([58,100],[70,100],[76,98],[78,62],[120,100],[142,140]),pose([58,100],[70,100],[76,98],[54,84],[120,100],[142,140])],armHint:[0,-1],legHint:[0,-1],tool:1,extras:'<rect x="50" y="106" width="84" height="6" rx="3" fill="#2a2a2e"/><line x1="64" y1="112" x2="64" y2="146" stroke="#2a2a2e" stroke-width="4"/><line x1="122" y1="112" x2="122" y2="146" stroke="#2a2a2e" stroke-width="4"/>'},
+ press:{poses:[pose([58,100],[70,100],[76,98],[78,60],[120,100],[142,140]),pose([58,100],[70,100],[76,98],[82,86],[120,100],[142,140])],armHint:[1,.6],legHint:[0,-1],tool:1,extras:'<rect x="50" y="106" width="84" height="6" rx="3" fill="#2a2a2e"/><line x1="64" y1="112" x2="64" y2="146" stroke="#2a2a2e" stroke-width="4"/><line x1="122" y1="112" x2="122" y2="146" stroke="#2a2a2e" stroke-width="4"/>'},
+ cross:{poses:[st([112,84]),st([140,44])],armHint:[.2,1],tool:1,cable:[176,146]},
+ dips:{poses:[pose([112,26],[112,38],[112,42],[112,80],[114,82],[104,114]),pose([114,46],[112,58],[112,62],[112,80],[114,100],[104,128])],armHint:[-1,.2],legHint:[-1,.3],extras:'<line x1="94" y1="80" x2="130" y2="80" stroke="#8a8a92" stroke-width="5" stroke-linecap="round"/>'},
+ pullup:{poses:[pose([112,44],[112,56],[112,58],[106,20],[114,98],[110,140]),pose([114,16],[112,28],[112,32],[106,20],[114,74],[108,112])],armHint:[-.3,1],legHint:[-1,.4],extras:'<line x1="76" y1="20" x2="144" y2="20" stroke="#8a8a92" stroke-width="5" stroke-linecap="round"/>'},
+ hang:{poses:[pose([112,44],[112,56],[112,58],[106,20],[114,98],[110,140]),pose([112,45],[112,57],[112,59],[106,20],[118,98],[116,140])],armHint:[-.3,1],legHint:[-1,.4],extras:'<line x1="76" y1="20" x2="144" y2="20" stroke="#8a8a92" stroke-width="5" stroke-linecap="round"/>'},
+ pulldown:{poses:[pose([104,32],[106,44],[108,48],[116,12],[100,88],[124,118]),pose([102,34],[104,46],[106,50],[122,52],[100,88],[124,118])],armHint:[-.5,1],legHint:[1,0],cable:[130,0],extras:'<rect x="80" y="92" width="40" height="6" rx="3" fill="#2a2a2e"/><line x1="100" y1="98" x2="100" y2="146" stroke="#2a2a2e" stroke-width="4"/>'},
+ row:{poses:[pose([98,34],[100,46],[102,50],[138,62],[94,88],[128,120]),pose([98,34],[100,46],[102,50],[110,66],[94,88],[128,120])],armHint:[-.3,1],legHint:[1,-.1],cable:[190,62],extras:'<rect x="76" y="92" width="40" height="6" rx="3" fill="#2a2a2e"/>'},
+ legpress:{poses:[pose([36,120],[50,112],[54,110],[74,100],[88,92],[106,64]),pose([36,120],[50,112],[54,110],[74,100],[88,92],[130,50])],armHint:[0,-1],legHint:[-.6,-1],platform:1,extras:'<line x1="36" y1="126" x2="98" y2="98" stroke="#2a2a2e" stroke-width="5" stroke-linecap="round"/>'},
+ ext:{poses:[pose([88,34],[90,46],[92,50],[110,76],[88,88],[118,118]),pose([88,34],[90,46],[92,50],[110,76],[88,88],[146,90])],armHint:[0,1],legHint:[1,-.3],extras:'<rect x="70" y="92" width="40" height="6" rx="3" fill="#2a2a2e"/><line x1="90" y1="98" x2="90" y2="146" stroke="#2a2a2e" stroke-width="4"/>'},
+ flex:{poses:[pose([88,34],[90,46],[92,50],[110,76],[88,88],[146,90]),pose([88,34],[90,46],[92,50],[110,76],[88,88],[104,124])],armHint:[0,1],legHint:[1,-.3],extras:'<rect x="70" y="92" width="40" height="6" rx="3" fill="#2a2a2e"/><line x1="90" y1="98" x2="90" y2="146" stroke="#2a2a2e" stroke-width="4"/>'},
+ flexLying:{poses:[pose([50,100],[62,102],[66,102],[72,124],[100,102],[158,104]),pose([50,100],[62,102],[66,102],[72,124],[100,102],[126,70])],armHint:[0,1],legHint:[1,.2],extras:'<rect x="44" y="108" width="100" height="6" rx="3" fill="#2a2a2e"/><line x1="56" y1="114" x2="56" y2="146" stroke="#2a2a2e" stroke-width="4"/><line x1="134" y1="114" x2="134" y2="146" stroke="#2a2a2e" stroke-width="4"/>'},
+ adduct:{poses:[pose([88,34],[90,46],[92,50],[112,80],[88,88],[116,118]),pose([88,34],[90,46],[92,50],[112,80],[88,88],[122,114])],armHint:[0,1],legHint:[1,-.2],extras:'<rect x="70" y="92" width="40" height="6" rx="3" fill="#2a2a2e"/>'},
+ calf:{poses:[st([110,84],{}),Object.assign(st([110,74]),{H:[110,18],N:[110,32],S:[110,36],P:[110,76],A:[110,134]})],armHint:[0,1],toe:[124,146]},
+ squat:{poses:[st([124,62]),pose([104,50],[100,62],[102,66],[124,62],[88,102],[112,144])],armHint:[0,1],legHint:[1,0],extras:'<line x1="130" y1="40" x2="130" y2="146" stroke="#2a2a2e" stroke-width="5" stroke-linecap="round"/>'},
+ ankle:{poses:[pose([106,28],[106,42],[106,46],[110,70],[104,86],[100,144]),pose([122,34],[120,48],[120,52],[124,76],[122,100],[100,144])],armHint:[0,1],legHint:[1,-.2],toe:[114,146]},
+ thrust:{poses:[pose([52,92],[60,98],[64,96],[84,104],[104,130],[144,146]),pose([52,92],[60,98],[64,96],[84,104],[112,98],[144,146])],armHint:[0,1],legHint:[0,-1],tool:'P',extras:'<rect x="36" y="104" width="38" height="8" rx="3" fill="#2a2a2e"/><line x1="46" y1="112" x2="46" y2="146" stroke="#2a2a2e" stroke-width="4"/>'},
+ lombar:{poses:[pose([90,130],[98,122],[100,120],[106,126],[122,98],[176,118]),pose([68,94],[80,96],[84,96],[96,108],[122,98],[176,118])],armHint:[0,1],legHint:[1,.3],extras:'<line x1="108" y1="112" x2="134" y2="98" stroke="#8a8a92" stroke-width="6" stroke-linecap="round"/><line x1="124" y1="106" x2="124" y2="146" stroke="#2a2a2e" stroke-width="4"/>'},
+ bird:{poses:[pose([146,100],[134,106],[136,108],[138,146],[94,106],[70,146]),pose([146,100],[134,106],[136,108],[172,104],[94,106],[38,102])],armHint:[0,1],legHint:[-.3,1]},
+ plank:{poses:[pose([150,112],[136,116],[136,120],[150,144],[94,122],[40,144]),pose([150,111],[136,115],[136,119],[150,144],[94,120],[40,144])],armHint:[-1,.5],legHint:[0,1],toe:null},
+ deadbug:{poses:[pose([58,136],[70,138],[72,136],[72,100],[110,138],[140,108]),pose([58,136],[70,138],[72,136],[34,134],[110,138],[168,134])],armHint:[0,-1],legHint:[0,-1],extras:''},
+ hipo:{poses:[Object.assign(st([112,82]),{}),Object.assign(st([112,82]),{N:[110,40],S:[110,44],H:[110,26]})],armHint:[0,1],belly:1},
+ run:{poses:[pose([118,28],[114,42],[112,46],[96,66],[108,84],[140,108]),pose([118,28],[114,42],[112,46],[130,62],[108,84],[84,130])],armHint:[-.3,1],legHint:[1,.2],toe:null},
+ wrist:{poses:[pose([90,36],[92,48],[94,52],[120,72],[88,88],[118,118]),pose([90,36],[92,48],[94,52],[120,88],[88,88],[118,118])],armHint:[-.2,1],legHint:[1,-.2],tool:1,extras:'<rect x="70" y="92" width="40" height="6" rx="3" fill="#2a2a2e"/>'}
+};
+ANIM.walk = ANIM.run;
+
+const EX = [
+ [/desenvolvimento/, 'ohp', 'Bi-set: faça a elevação lateral até a altura do ombro e, <b>sem descer o halter</b>, empurre para cima. Cotovelos levemente à frente, <b>sem ir à falha</b>. Costelas fechadas para não arquear a lombar.'],
+ [/paralelas/, 'dips', 'Tronco <b>inclinado à frente</b> para focar o peito, cotovelos abertos. Desça <b>só até 90°</b> no cotovelo (não quebre a paralela), pés cruzados atrás, sem balançar.'],
+ [/crucifixo inclinado/, 'press', 'Cotovelos levemente flexionados e fixos; abra em arco e junte <b>apertando o peito</b>. Escápulas coladas no encosto. Controle a volta (2–3 s).'],
+ [/crucifixo declinado/, 'press', 'Cotovelos semiflexionados, travados no mesmo ângulo. Abra até sentir o alongamento do peito e feche em arco, como um abraço. Sem usar impulso.'],
+ [/supino declinado/, 'press', 'Escápulas juntas e para baixo, pés firmes. Desça os halteres até a linha do peito, cotovelos a ~45° do tronco, e empurre em leve arco. Controle a descida.'],
+ [/crossover/, 'cross', 'Cabo baixo: braços quase retos, cotovelo levemente flexionado. Puxe <b>de baixo para cima e para dentro</b>, juntando na altura do peito. Tronco firme, sem balançar.'],
+ [/triceps corda/, 'pushdown', 'Cotovelos <b>colados ao tronco</b>. Estenda até o fim, abra a corda no final e aperte o tríceps. Volte controlando, sem deixar os cotovelos subirem.'],
+ [/triceps testa/, 'skull', 'Cotovelos apontando para o teto, <b>parados</b>. Só o antebraço se move: desça até a testa/atrás da cabeça e estenda. Barra W alivia o punho.'],
+ [/extensao lombar/, 'lombar', 'Amplitude <b>curta e controlada</b>: suba até alinhar o tronco, sem hiperestender. Com sua hérnia, nada de carga pesada nem de forçar o final do movimento.'],
+ [/suspensao/, 'hang', 'Pendure-se relaxando a lombar, ombros <b>ativos</b> (não encolha o pescoço). Respire fundo. Ótimo para descomprimir a coluna entre as séries.'],
+ [/tornozelo/, 'ankle', 'Calcanhar no chão, leve o joelho à frente por cima do pé, devagar. Segure 1–2 s no limite e volte. Prepara tornozelo e quadril para o leg press.'],
+ [/agachamento \(livre/, 'squat', 'Pés na largura do ombro, pontas levemente abertas. Desça <b>até o paralelo, parando antes de a lombar arredondar</b> (use caixa ou Smith como referência). Tronco firme, abdômen contraído. Suba a carga em passos curtos; se doer ou formigar na perna, reduza e fale com o fisioterapeuta.'],
+ [/agachamento com apoio/, 'squat', 'Segure no apoio, pés na largura do quadril. Desça <b>só até o paralelo</b> (sem quebrar), tronco firme, joelhos acompanhando a ponta dos pés.'],
+ [/adutora|abdutora/, 'adduct', 'Ajuste a amplitude para <b>não forçar o quadril</b>. Movimento lento, sem tranco, 1 s de pausa no final de cada repetição.'],
+ [/pelvica/, 'thrust', 'Queixo no peito, costelas fechadas. Suba os quadris e <b>aperte o glúteo sem hiperestender a lombar</b>. Carga leve, 20–25 reps: o objetivo é firmeza, não volume.'],
+ [/panturrilha/, 'calf', 'Amplitude total: desça alongando bem e suba <b>o mais alto possível</b>, pausa de 1 s no topo. Sem quicar.'],
+ [/leg press horizontal/, 'legpress', 'Use a máquina com o encosto mais vertical, pés <b>altos</b>. Desça controlado até ~90°, sem o quadril descolar do banco, e empurre sem travar o joelho. Aqui entra a carga pesada.'],
+ [/leg press unilateral/, 'legpress', 'Uma perna por vez, pé alto na plataforma. Desça controlado <b>sem tirar o quadril do banco</b> (nada de flexão profunda de quadril) e empurre sem travar o joelho.'],
+ [/leg press/, 'legpress', 'Pés <b>altos</b> na plataforma, joelhos alinhados com os pés. Desça até ~90° sem o quadril levantar do banco e empurre sem travar o joelho.'],
+ [/extensora/, 'ext', 'Ajuste o encosto para o joelho alinhar com o eixo da máquina. Suba sem tranco, segure 1 s no topo e desça em 2–3 s. No drop-set, reduza a carga sem pausar.'],
+ [/barra fixa/, 'pullup', 'Pegada aberta. Comece <b>puxando as escápulas para baixo</b>, depois leve o peito à barra. Desça até quase estender, sem balanço.'],
+ [/remada baixa/, 'row', 'Pegada supinada. Peito aberto, tronco quase fixo (sem balançar). Puxe os cotovelos para trás, junte as escápulas e volte com controle.'],
+ [/crucifixo inverso/, 'row', 'Peito apoiado no banco. Braços semiflexionados, abra para trás <b>liderando com os cotovelos</b>, apertando o deltoide posterior. Sem encolher o trapézio.'],
+ [/remada alta/, 'upright', 'Cotovelos sobem <b>à frente de uma linha de punhos</b>, até a altura do peito (não do pescoço). Se o ombro reclamar, reduza a amplitude.'],
+ [/alongada/, 'curlCable', 'Polia baixa, cotovelo ligeiramente atrás do corpo para alongar o bíceps. Suba sem balançar e controle a descida.'],
+ [/martelo/, 'curlCable', 'Corda com pegada neutra (polegares para cima). Cotovelos fixos ao lado do corpo; trabalha braquial e braquiorradial.'],
+ [/inversa/, 'curl', 'Pegada pronada (palmas para baixo) na barra V. Punhos retos, cotovelos fixos. Foco no antebraço — carga moderada.'],
+ [/scott/, 'curl', 'Axilas apoiadas no banco, cotovelos fixos. <b>Não estenda totalmente</b> embaixo (protege o tendão) e suba sem tirar o ombro do apoio.'],
+ [/rosca direta/, 'curl', 'Barra W com pegada aberta. Cotovelos colados, tronco parado. Suba sem balançar e desça em 2–3 s.'],
+ [/bird dog/, 'bird', 'Quatro apoios, coluna neutra. Estenda <b>braço e perna opostos</b> sem girar o quadril; segure 2 s e volte. Excelente para a lombar.'],
+ [/flexora deitada/, 'flexLying', 'Quadril colado no banco. Flexione trazendo o calcanhar ao glúteo <b>sem levantar o quadril</b> e desça controlado.'],
+ [/flexora/, 'flex', 'Ajuste o apoio na altura do tornozelo. Flexione de forma controlada, segure 1 s e retorne em 2–3 s.'],
+ [/prancha/, 'plank', 'Cotovelos sob os ombros, corpo em linha reta. <b>Glúteo e abdômen contraídos</b>, sem deixar o quadril cair. Respire normal.'],
+ [/dead bug/, 'deadbug', 'Lombar <b>colada no chão</b> o tempo todo. Estenda braço e perna opostos devagar e volte. Se a lombar descolar, reduza a amplitude.'],
+ [/hipopressivo/, 'hipo', 'Expire todo o ar, <b>prenda a respiração</b> e puxe o abdômen para dentro e para cima (vácuo). Segure 10–15 s, relaxe e repita. Fortalece sem “engrossar” a cintura.'],
+ [/puxada frontal/, 'pulldown', 'Leve a barra ao <b>peito alto</b>, cotovelos para baixo e para trás. Leve inclinação do tronco, sem balançar; volte alongando o dorsal.'],
+ [/elevacao lateral/, 'lateralCable', 'Cabo unilateral: eleve o braço até a altura do ombro, cotovelo levemente flexionado, <b>mão não passa do cotovelo</b>. Desça devagar.'],
+ [/aducao de punho|abducao de punho/, 'wrist', 'Antebraço apoiado, só o punho se move. Amplitude completa, carga leve e <b>sem tranco</b>.'],
+ [/corrida|aquecimento|blocos|desaceleracao/, 'run', 'Passada curta e cadência alta, tronco levemente inclinado à frente, respiração ritmada. Aqueça caminhando 5 min e desacelere nos minutos finais.']
+];
+const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+function ik(a,b,l1,l2,hint){
+  let dx=b[0]-a[0], dy=b[1]-a[1], d=Math.hypot(dx,dy)||1;
+  const m=l1+l2-.01;
+  if(d>m){ b=[a[0]+dx*m/d, a[1]+dy*m/d]; dx=b[0]-a[0]; dy=b[1]-a[1]; d=m; }
+  const x=(l1*l1-l2*l2+d*d)/(2*d), h=Math.sqrt(Math.max(0,l1*l1-x*x));
+  const ux=dx/d, uy=dy/d, mx=a[0]+ux*x, my=a[1]+uy*x;
+  const c1=[mx-uy*h,my+ux*h], c2=[mx+uy*h,my-ux*h];
+  const dot=c=>(c[0]-mx)*hint[0]+(c[1]-my)*hint[1];
+  return {j:dot(c1)>=dot(c2)?c1:c2, end:b};
+}
+const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
+const ease=t=>.5-.5*Math.cos(Math.PI*t);
+
+let raf=null;
+function play(anim,color){
+  cancelAnimationFrame(raf);
+  const svg=document.getElementById('m-svg');
+  const f='stroke-linecap="round" stroke-linejoin="round" fill="none"';
+  svg.innerHTML =
+    '<line x1="8" y1="147" x2="232" y2="147" stroke="#2a2a2e" stroke-width="2" stroke-dasharray="4 5"/>' +
+    (anim.extras||'') +
+    (anim.cable?'<line id="a-cab" stroke="#6a6a70" stroke-width="2" stroke-dasharray="3 3"/>':'') +
+    '<polyline id="a-leg" '+f+' stroke="'+color+'" stroke-width="7" opacity=".55"/>' +
+    '<polyline id="a-foot" '+f+' stroke="'+color+'" stroke-width="6" opacity=".55"/>' +
+    '<polyline id="a-body" '+f+' stroke="'+color+'" stroke-width="9"/>' +
+    '<polyline id="a-arm" '+f+' stroke="'+color+'" stroke-width="7"/>' +
+    '<circle id="a-head" r="9" fill="#0a0a0b" stroke="'+color+'" stroke-width="4"/>' +
+    (anim.tool?'<circle id="a-tool" r="6" fill="#e8e8e6"/>':'') +
+    (anim.platform?'<line id="a-plat" stroke="#8a8a92" stroke-width="6" stroke-linecap="round"/>':'') +
+    (anim.belly?'<ellipse id="a-belly" cx="116" cy="70" rx="7" ry="9" fill="none" stroke="#e8e8e6" stroke-width="2" opacity=".7"/>':'');
+  const $=id=>svg.querySelector('#'+id);
+  const poses=anim.poses, n=poses.length, seg=1100;
+  const ah=anim.armHint||[-.3,1], lh=anim.legHint||[1,0];
+  const t0=performance.now();
+  (function frame(now){
+    const el=Math.max(0,now-t0)%(seg*n), i=Math.floor(el/seg), u=ease((el%seg)/seg);
+    const A=poses[i], B=poses[(i+1)%n], g=k=>mix(A[k],B[k],u);
+    const H=g('H'),N=g('N'),S=g('S'),W=g('W'),P=g('P'),An=g('A');
+    const arm=ik(S,W,L_ARM,L_ARM,ah), leg=ik(P,An,L_LEG,L_LEG,lh);
+    const pt=q=>q[0].toFixed(1)+','+q[1].toFixed(1);
+    $('a-arm').setAttribute('points',pt(S)+' '+pt(arm.j)+' '+pt(arm.end));
+    $('a-leg').setAttribute('points',pt(P)+' '+pt(leg.j)+' '+pt(leg.end));
+    $('a-body').setAttribute('points',pt(N)+' '+pt(P));
+    const toe=anim.toe===undefined?[leg.end[0]+12,leg.end[1]+2]:anim.toe;
+    $('a-foot').setAttribute('points',toe?pt(leg.end)+' '+pt(toe):'');
+    const hd=$('a-head'); hd.setAttribute('cx',H[0]); hd.setAttribute('cy',H[1]);
+    if(anim.tool){const tl=$('a-tool'),pp=anim.tool==='P'?P:arm.end; tl.setAttribute('cx',pp[0]); tl.setAttribute('cy',pp[1]);}
+    if(anim.cable){const c=$('a-cab'); c.setAttribute('x1',anim.cable[0]); c.setAttribute('y1',anim.cable[1]); c.setAttribute('x2',arm.end[0]); c.setAttribute('y2',arm.end[1]);}
+    if(anim.platform){const p=$('a-plat'),e=leg.end; p.setAttribute('x1',e[0]-8);p.setAttribute('y1',e[1]+12);p.setAttribute('x2',e[0]+8);p.setAttribute('y2',e[1]-12);}
+    if(anim.belly){const b=$('a-belly'),k=ease(.5-.5*Math.cos(now/700)); b.setAttribute('rx',(7-5*k).toFixed(1));}
+    raf=requestAnimationFrame(frame);
+  })(t0);
+}
+
+const modal=document.getElementById('modal');
+function openEx(name,color){
+  const key=norm(name);
+  const hit=EX.find(r=>r[0].test(key));
+  const anim=hit?ANIM[hit[1]]:ANIM.hipo;
+  modal.style.setProperty('--c',color);
+  document.getElementById('m-title').textContent=name;
+  document.getElementById('m-cue').innerHTML=hit?hit[2]:'Execução controlada, sem dor. Se algo incomodar, reduza a amplitude ou a carga.';
+  const q=encodeURIComponent(name.replace(/\s*\(.*?\)\s*/g,' ').trim());
+  document.getElementById('m-yt').href='https://www.youtube.com/results?search_query='+q+'+execução+correta';
+  document.getElementById('m-gif').href='https://www.google.com/search?tbm=isch&tbs=itp:animated&q='+q+'+exercício+gif';
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+  play(anim,color);
+}
+function closeEx(){ modal.classList.remove('open'); document.body.style.overflow=''; cancelAnimationFrame(raf); }
+document.getElementById('m-x').onclick=closeEx;
+modal.addEventListener('click',e=>{ if(e.target===modal) closeEx(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeEx(); });
+panels.addEventListener('click',e=>{ const r=e.target.closest('.ex.tap'); if(r) openEx(r.dataset.name,r.dataset.c); });
+
+const start = DAYS.find(d => d.dow === todayDow) || DAYS[0];
+show(start.key);
+</script>
 </body>
 </html>
