@@ -202,9 +202,9 @@ const DAYS = [
 
 // Suspensão na barra = alongamento no início e no fim de todo dia de treino (musculação e cardio)
 const SUSP_INI = { t:'Descompressão — início', c:'lombar', mark:true, ex:[
-  ['Suspensão na Barra','Alongamento · descomprime a coluna e abre os ombros · ombros relaxados, sem balançar','2×30–45s'] ]};
+  ['Suspensão na Barra','Alongamento · descomprime a coluna e abre os ombros · ombros relaxados, sem balançar','1×30–45s'] ]};
 const SUSP_FIM = { t:'Descompressão — final', c:'lombar', mark:true, ex:[
-  ['Suspensão na Barra','Alongamento final · solta lombar, dorsal e ombros · respiração lenta','2×45–60s'] ]};
+  ['Suspensão na Barra','Alongamento final · solta lombar, dorsal e ombros · respiração lenta','1×45–60s'] ]};
 DAYS.forEach(d => { if (d.secs.length) { d.secs.unshift(SUSP_INI); d.secs.push(SUSP_FIM); } });
 
 const tabs = document.getElementById('tabs');
