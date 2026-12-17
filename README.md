@@ -1,1 +1,1 @@
-Treino de Fabiano Arouche. Versão atual começou em 16 de novembro de 2026 (6 dias: superior A/B/C, inferior A/B e corrida).
+Treino de Fabiano Arouche. Semana atual (desde 17/12/2026): Superior 1, Inferior 1, cardio zona 2, Superior 2, Inferior 2, cardio zona 2 e cardio leve no domingo. Suspensão na barra no início e no fim de cada dia.

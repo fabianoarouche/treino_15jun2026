@@ -100,23 +100,26 @@ const C = { push:'#c8f54a', pull:'#4af5c8', legs:'#f5a04a', arms:'#c44af5', core
 
 // ex: [nome, dica, volume]
 const DAYS = [
-  { key:'seg', d:'SEG', n:'Sup A 🏃', color:C.push, dow:1,
-    box:['Superior A · Empurrar','Foco no peitoral inferior. Cargas em ~85–90% na 1a semana, 1–2 reps sobrando nos básicos e perto da falha nos isoladores. Corrida moderada depois do treino, sem forçar: amanhã é perna pesada.'],
+  { key:'seg', d:'SEG', n:'Sup 1', color:C.push, dow:1,
+    box:['Superior 1 · Empurrar + antebraço','~60 min. Fase de manutenção: carga pesada nos básicos (1–2 reps sobrando) e isoladores perto da falha. Suspensão na barra no início e no fim. Sem cardio hoje.'],
     secs:[
       { t:'Peitoral inferior — foco principal', c:'push', ex:[
-        ['Paralelas (foco peito)','Corpo inclinado p/ frente · pegada aberta','4×máx'],
-        ['Supino Declinado (Halter)','Alongar no fundo','3×10–12'],
-        ['Crucifixo Declinado (Cabo)','Isolamento do peitoral inferior','3×12–15'] ]},
+        ['Paralelas (foco peito)','Corpo inclinado p/ frente · pegada aberta','3×máx'],
+        ['Supino Declinado (Halter)','Alongar no fundo','3×8–10'],
+        ['Crucifixo Declinado (Cabo)','Isolamento do peitoral inferior','2×12–15'] ]},
       { t:'Peitoral superior + interno', c:'push', ex:[
-        ['Crucifixo Inclinado (Máquina)','Porção superior do peitoral','3×12'],
-        ['Crossover Inferior (Cabo baixo)','Puxa de baixo p/ cima · superior interno','3×12–15'] ]},
-      { t:'Ombros + tríceps', c:'push', ex:[
-        ['Elev. Lateral + Desenvolvimento','Bi-set · 10 de cada · sem descanso entre eles','4×10+10'],
-        ['Tríceps Corda (Polia)','','3×12–15'] ]},
+        ['Crucifixo Inclinado (Máquina)','Porção superior do peitoral','2×12'],
+        ['Crossover Inferior (Cabo baixo)','Puxa de baixo p/ cima · superior interno','2×12–15'] ]},
+      { t:'Ombros', c:'push', ex:[
+        ['Elev. Lateral + Desenvolvimento','Bi-set · 10 de cada · sem descanso entre eles','3×10+10'],
+        ['Elevação Lateral (Cabo, unilateral)','Tensão constante · sem balançar','2×12–15'] ]},
+      { t:'Tríceps', c:'push', ex:[
+        ['Tríceps Corda (Polia)','Cotovelos colados ao tronco','3×10–12'],
+        ['Tríceps Testa (Cabo ou Barra W)','Pés no banco · protege a lombar','3×10–12'] ]},
+      { t:'Antebraço', c:'arms', ex:[
+        ['Rosca Inversa (Barra V)','Semi-pronação · pegada ainda descansada hoje','2×12–15'] ]},
       { t:'Lombar', c:'lombar', mark:true, ex:[
-        ['Extensão Lombar (Máquina)','Eretores · amplitude controlada','3×15'] ]},
-      { t:'Corrida — depois do treino', c:'corrida', mark:true, ex:[
-        ['Corrida Moderada','Ritmo de esforço médio · não vá forte, amanhã é perna','20–25 min'] ]}
+        ['Extensão Lombar (Máquina)','Eretores · amplitude curta e controlada','2×15'] ]}
     ]},
   { key:'ter', d:'TER', n:'Inf 1', color:C.legs, dow:2,
     box:['Inferior 1 · Quadríceps','Dia de perna mais pesado, ~55–60 min. Fase de manutenção: carga pesada nos básicos (1–2 reps sobrando) e volume reduzido. Sempre para antes da paralela. Sem cardio hoje.'],
@@ -134,35 +137,37 @@ const DAYS = [
         ['Cadeira Flexora (Sentado)','Posterior · alongado · controle total · sem carregar a coluna','2×10–12'] ]},
       { t:'Panturrilha — 1a sessão', c:'pant', ex:[
         ['Panturrilha Leg Press','Gastrocnêmio · amplitude total','3×12'] ]},
-      { t:'Lombar', c:'lombar', mark:true, ex:[
-        ['Extensão Lombar (Máquina)','Eretores · amplitude controlada · sem forçar no final','2×15'] ]}
+      { t:'Lombar + estabilização', c:'lombar', mark:true, ex:[
+        ['Bird Dog','Segura 2–3s no topo · multífido · estabilidade com a hérnia (dia pesado de perna: sem máquina)','2×10/lado'] ]}
     ]},
-  { key:'qua', d:'QUA', n:'Sup B 🏃', color:C.pull, dow:3,
-    box:['Superior B · Puxar','Barra fixa volta hoje: 1a semana com ~80% das reps que você fazia e descida lenta. Faça uma série de aquecimento. Se o ombro reclamar, comece com Australian Pull-Up. Corrida moderada depois do treino.'],
+  { key:'qua', d:'QUA', n:'Cardio', color:C.corrida, dow:3,
+    box:['Cardio · Zona 2','Zona 2: dá para falar frases inteiras (esforço 3–4 de 10). Estimativa 107–125 bpm; confirme sua faixa no app Treino do iPhone, em Zonas de frequência cardíaca. Comece com 45 min no total (35 no bloco principal) nas 2 primeiras semanas e suba para 60 se energia e força estiverem bem. Suspensão na barra no início e no fim.'],
+    secs:[
+      { t:'Aquecimento', c:'corrida', mark:true, ex:[
+        ['Aquecimento','Caminhada leve · a frequência cardíaca sobe aos poucos','5 min'] ]},
+      { t:'Zona 2 — ritmo de conversa', c:'corrida', mark:true, ex:[
+        ['Cardio Zona 2','Esteira inclinada: 5,0–5,5 km/h com 6–10% de inclinação (ajuste a inclinação até a FC ficar na zona 2). Alternativas: elíptico, bicicleta com banco alto ou escada. Evite remo (hérnia).','35–50 min'] ]},
+      { t:'Fechamento', c:'corrida', mark:true, ex:[
+        ['Desaceleração','Caminhada até a frequência cardíaca baixar','5 min'] ]}
+    ]},
+  { key:'qui', d:'QUI', n:'Sup 2', color:C.pull, dow:4,
+    box:['Superior 2 · Puxar + bíceps','~60 min. Barra fixa volta pesada, descida em 3s. Faça uma série de aquecimento. Se o ombro reclamar, comece com Australian Pull-Up. Suspensão na barra no início e no fim. Sem cardio hoje.'],
     secs:[
       { t:'V-shape — dorsal', c:'pull', ex:[
         ['Barra Fixa Aberta','Pegada larga · descida em 3s','4×máx'],
-        ['Remada Baixa Supinada','Palma p/ cima · espessura dorsal','4×8–10'],
-        ['Crucifixo Inverso (Máquina)','Ombro posterior · protege a lombar','4×12–15'],
-        ['Remada Alta (Cabo)','Trapézio · fechar o V','3×12–15'] ]},
+        ['Remada Baixa Supinada','Palma p/ cima · espessura dorsal','3×8–10'],
+        ['Puxada Frontal Aberta (Polia)','Largura dorsal · sem falha','2×10–12'],
+        ['Crucifixo Inverso (Máquina)','Ombro posterior · protege a lombar','3×12–15'],
+        ['Remada Alta (Cabo)','Trapézio · fechar o V','2×12–15'] ]},
       { t:'Bíceps', c:'pull', ex:[
         ['Rosca Direta — Barra W aberta','Largura + espessura','3×8–10'],
-        ['Rosca Alongada (Polia)','De costas p/ o cabo · estica o bíceps','3×12'] ]},
+        ['Rosca Scott (Banco)','Pegada fechada · pico do bíceps','2×10–12'],
+        ['Rosca Martelo — Corda (Polia)','Pegada neutra · abre a corda no topo','2×10–12'] ]},
+      { t:'Punho e antebraço', c:'arms', ex:[
+        ['Adução de Punho (Halter)','Flexão ulnar','2×15'],
+        ['Abdução de Punho (Halter)','Extensão ulnar','2×15'] ]},
       { t:'Lombar + estabilização', c:'lombar', mark:true, ex:[
-        ['Extensão Lombar (Máquina)','Eretores','3×15'],
-        ['Bird Dog','Segura 3s no topo · multífido · hérnia','3×10/lado'] ]},
-      { t:'Corrida — depois do treino', c:'corrida', mark:true, ex:[
-        ['Corrida Moderada','Ritmo de esforço médio · pode alongar o tempo aos poucos','25–30 min'] ]}
-    ]},
-  { key:'qui', d:'QUI', n:'Corrida', color:C.corrida, dow:4,
-    box:['Corrida de desafio','Sem musculação. É o dia de empurrar o limite: cai 2 dias depois do Inferior A e antes do Inferior B, que é mais leve. Hoje: 2,5 km correndo + 2,5 km andando. Meta: 5 km contínuos.'],
-    secs:[
-      { t:'Corrida — rumo aos 5 km contínuos', c:'corrida', mark:true, ex:[
-        ['Aquecimento','Caminhada rápida + mobilidade de quadril','5 min'],
-        ['Blocos de corrida / caminhada','Aumente o bloco de corrida a cada semana, mantendo 1 min de caminhada entre eles','~5 km'],
-        ['Desaceleração','Caminhada até a frequência cardíaca baixar','5 min'] ]},
-      { t:'Regra de progressão', c:'core', mark:true, ex:[
-        ['Até +10% por semana','Distância ou tempo · confirme a progressão com a fisioterapeuta','—'] ]}
+        ['Bird Dog','Segura 3s no topo · multífido · hérnia','2×10/lado'] ]}
     ]},
   { key:'sex', d:'SEX', n:'Inf 2', color:C.legs, dow:5,
     box:['Inferior 2 · Posterior, panturrilha e core','Mais curto (~35 min). Foco em posterior e panturrilha; quadríceps já foi coberto no Inferior 1. Volume reduzido, carga mantida.'],
@@ -180,27 +185,26 @@ const DAYS = [
       { t:'Lombar', c:'lombar', mark:true, ex:[
         ['Extensão Lombar (Máquina)','Eretores · amplitude controlada · sem forçar no final','2×15'] ]}
     ]},
-  { key:'sab', d:'SÁB', n:'Sup C', color:C.arms, dow:6,
-    box:['Superior C · Ombros, costas leve e braços','Sessão mais curta (~45 min). Complementa o shape em V e fecha a semana de braços e antebraço.'],
+  { key:'sab', d:'SÁB', n:'Cardio', color:C.corrida, dow:6,
+    box:['Cardio · Zona 2','Mesma regra de quarta-feira: ritmo de conversa, FC na zona 2. Se quiser variar, caminhada/trote leve no calçadão, desde que a FC fique na zona 2. No máximo 1 sessão forte por semana, e ela não conta como zona 2.'],
     secs:[
-      { t:'Ombros + costas leve', c:'arms', ex:[
-        ['Elevação Lateral (Cabo, unilateral)','Tensão constante · sem balançar','4×12–15'],
-        ['Puxada Frontal Aberta (Polia)','Largura dorsal · sem falha','3×10–12'] ]},
-      { t:'Tríceps + bíceps', c:'arms', ex:[
-        ['Tríceps Testa (Cabo ou Barra W)','Pés no banco · protege a lombar','4×10–12'],
-        ['Rosca Scott (Banco)','Pegada fechada · pico do bíceps','3×10–12'],
-        ['Rosca Martelo — Corda (Polia)','Pegada neutra · abre a corda no topo','3×10–12'] ]},
-      { t:'Punho e antebraço', c:'arms', ex:[
-        ['Rosca Inversa (Barra V)','Semi-pronação · mais carga','3×12–15'],
-        ['Adução de Punho (Halter)','Flexão ulnar','3×15'],
-        ['Abdução de Punho (Halter)','Extensão ulnar','3×15'] ]},
-      { t:'Lombar + finalizar', c:'lombar', mark:true, ex:[
-        ['Extensão Lombar (Máquina)','Eretores · fechar o treino','3×15'],
-        ['Hipopressivo','Vácuo abdominal · cintura','5 min'] ]}
+      { t:'Aquecimento', c:'corrida', mark:true, ex:[
+        ['Aquecimento','Caminhada leve · a frequência cardíaca sobe aos poucos','5 min'] ]},
+      { t:'Zona 2 — ritmo de conversa', c:'corrida', mark:true, ex:[
+        ['Cardio Zona 2','Esteira inclinada, elíptico, bicicleta ou calçadão em ritmo leve. A FC manda: se passar da zona 2, reduza a inclinação ou a velocidade, uma coisa de cada vez.','35–50 min'] ]},
+      { t:'Fechamento', c:'corrida', mark:true, ex:[
+        ['Desaceleração','Caminhada até a frequência cardíaca baixar','5 min'] ]}
     ]},
-  { key:'dom', d:'DOM', n:'Descanso', color:'#9a9aa2', dow:0,
-    box:['Descanso total','A recuperação é onde o músculo se mantém, ainda mais em déficit calórico.'],
-    secs:[],
+  { key:'dom', d:'DOM', n:'Leve', color:C.corrida, dow:0,
+    box:['Cardio leve · Zona 2','Baixo impacto e sem pressa. Se estiver cansado ou a força caiu nas últimas sessões, troque por descanso total: a recuperação é onde o músculo se mantém em déficit.'],
+    secs:[
+      { t:'Aquecimento', c:'corrida', mark:true, ex:[
+        ['Aquecimento','Caminhada leve · a frequência cardíaca sobe aos poucos','5 min'] ]},
+      { t:'Zona 2 — ritmo de conversa', c:'corrida', mark:true, ex:[
+        ['Cardio Zona 2','Caminhada no calçadão ou bicicleta leve. Esforço 3 de 10, sem inclinação forte.','35–50 min'] ]},
+      { t:'Fechamento', c:'corrida', mark:true, ex:[
+        ['Desaceleração','Caminhada até a frequência cardíaca baixar','5 min'] ]}
+    ],
     extra:['Regras da fase (déficit calórico)','Proteína: 1,6–2,2 g/kg por dia, comendo a proteína primeiro em cada refeição. Carga: mantenha pesado nos básicos, o volume é que foi reduzido. Se a força cair em 2 sessões seguidas, ou o peso cair mais de 1 kg por semana, aumente um pouco as calorias antes de mexer na musculação. Acompanhe o ritmo de perda com um nutricionista.']}
 ];
 
@@ -331,7 +335,7 @@ const EX = [
  [/puxada frontal/, 'pulldown', 'Leve a barra ao <b>peito alto</b>, cotovelos para baixo e para trás. Leve inclinação do tronco, sem balançar; volte alongando o dorsal.'],
  [/elevacao lateral/, 'lateralCable', 'Cabo unilateral: eleve o braço até a altura do ombro, cotovelo levemente flexionado, <b>mão não passa do cotovelo</b>. Desça devagar.'],
  [/aducao de punho|abducao de punho/, 'wrist', 'Antebraço apoiado, só o punho se move. Amplitude completa, carga leve e <b>sem tranco</b>.'],
- [/corrida|aquecimento|blocos|desaceleracao/, 'run', 'Passada curta e cadência alta, tronco levemente inclinado à frente, respiração ritmada. Aqueça caminhando 5 min e desacelere nos minutos finais.']
+ [/corrida|aquecimento|blocos|desaceleracao|cardio/, 'run', 'Zona 2: ritmo em que você consegue conversar. Se a frequência cardíaca passar da faixa, reduza <b>a inclinação ou a velocidade, uma de cada vez</b>. Aqueça 5 min e desacelere nos minutos finais.']
 ];
 const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 
