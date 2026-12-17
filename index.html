@@ -114,8 +114,7 @@ const DAYS = [
         ['Elev. Lateral + Desenvolvimento','Bi-set · 10 de cada · sem descanso entre eles','4×10+10'],
         ['Tríceps Corda (Polia)','','3×12–15'] ]},
       { t:'Lombar', c:'lombar', mark:true, ex:[
-        ['Extensão Lombar (Máquina)','Eretores · amplitude controlada','3×15'],
-        ['Suspensão na Barra','Descompressão dos discos · hérnia','2×45s'] ]},
+        ['Extensão Lombar (Máquina)','Eretores · amplitude controlada','3×15'] ]},
       { t:'Corrida — depois do treino', c:'corrida', mark:true, ex:[
         ['Corrida Moderada','Ritmo de esforço médio · não vá forte, amanhã é perna','20–25 min'] ]}
     ]},
@@ -200,6 +199,13 @@ const DAYS = [
     secs:[],
     extra:['Regras da fase (déficit calórico)','Proteína: 1,6–2,2 g/kg por dia, comendo a proteína primeiro em cada refeição. Carga: mantenha pesado nos básicos, o volume é que foi reduzido. Se a força cair em 2 sessões seguidas, ou o peso cair mais de 1 kg por semana, aumente um pouco as calorias antes de mexer na musculação. Acompanhe o ritmo de perda com um nutricionista.']}
 ];
+
+// Suspensão na barra = alongamento no início e no fim de todo dia de treino (musculação e cardio)
+const SUSP_INI = { t:'Descompressão — início', c:'lombar', mark:true, ex:[
+  ['Suspensão na Barra','Alongamento · descomprime a coluna e abre os ombros · ombros relaxados, sem balançar','2×30–45s'] ]};
+const SUSP_FIM = { t:'Descompressão — final', c:'lombar', mark:true, ex:[
+  ['Suspensão na Barra','Alongamento final · solta lombar, dorsal e ombros · respiração lenta','2×45–60s'] ]};
+DAYS.forEach(d => { if (d.secs.length) { d.secs.unshift(SUSP_INI); d.secs.push(SUSP_FIM); } });
 
 const tabs = document.getElementById('tabs');
 const panels = document.getElementById('panels');
