@@ -30,7 +30,7 @@
   .meta span { font-family:'Space Mono',monospace; font-size:12px; color:var(--muted2); }
   .meta .focus { color:var(--push); }
 
-  .tabs { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; padding:10px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg); z-index:5; }
+  .tabs { display:grid; grid-template-columns:repeat(8,1fr); gap:3px; padding:8px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg); z-index:5; }
   .tab { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:8px 2px; text-align:center; cursor:pointer; transition:all .18s ease; }
   .tab .d { font-family:'Space Mono',monospace; font-size:12px; font-weight:700; line-height:1; }
   .tab .n { font-size:11px; color:var(--muted2); margin-top:4px; line-height:1.2; }
@@ -96,7 +96,7 @@
   <div class="links"><a id="m-yt" target="_blank" rel="noopener">▶ Vídeo (YouTube)</a><a id="m-gif" target="_blank" rel="noopener">🔍 Buscar GIF</a></div>
 </div></div>
 <script>
-const C = { push:'#c8f54a', pull:'#4af5c8', legs:'#f5a04a', arms:'#c44af5', core:'#4a8ff5', lombar:'#d47af5', corrida:'#f5e04a', pant:'#4af5c8', firmeza:'#f5d07a', mob:'#c44af5' };
+const C = { push:'#c8f54a', pull:'#4af5c8', legs:'#f5a04a', arms:'#c44af5', core:'#4a8ff5', lombar:'#d47af5', corrida:'#f5e04a', pant:'#4af5c8', firmeza:'#f5d07a', mob:'#c44af5', along:'#7ad7f5' };
 
 // ex: [nome, dica, volume]
 const DAYS = [
@@ -204,6 +204,27 @@ const DAYS = [
       { t:'Fechamento', c:'corrida', mark:true, ex:[
         ['Desaceleração','Caminhada até a frequência cardíaca baixar · alongue panturrilha e posterior','5 min'] ]}
     ]},
+  { key:'alo', d:'ALO', n:'Along.', color:C.along, dow:-1, noSusp:true,
+    box:['Alongamentos · quadril (FAI) e superiores','Faça depois de aquecer (fim do treino ou 10 min de bicicleta leve), 3–4× por semana, ou em dia de descanso. Regra de ouro: sinta alongar o músculo, nunca pinçar ou doer fundo na frente ou na lateral do quadril. Se pinçar, reduza a amplitude ou pule o exercício. A pesquisa mostra que só alongar não resolve o FAI: o fortalecimento do quadril e do core é o que mais ajuda. Use isto como complemento e alívio, junto com a fisioterapia, e leve a lista ao osteopata para validar. Coluna sempre neutra, por causa da hérnia.'],
+    secs:[
+      { t:'Inferiores — quadril (FAI) · sem forçar', c:'along', ex:[
+        ['Balanço em Quatro Apoios','Mãos sob os ombros, joelhos na largura do quadril. Leve o quadril para trás devagar, coluna neutra, só até onde não pinça · volte controlando','2×10'],
+        ['Alongamento de Flexor do Quadril (Semi-ajoelhado)','Joelho de trás em apoio acolchoado · contraia o glúteo e incline a pelve para trás (sem arquear a lombar) · avance o quadril só um pouco','2×30s/lado'],
+        ['Mobilidade 90/90 (Sentado)','Uma perna à frente e outra ao lado, ambas a ~90° · tronco alto, incline só um pouco · se pinçar na frente, apoie as mãos atrás e reduza','2×30s/lado'],
+        ['Alongamento de Adutores (Borboleta Leve)','Solas juntas, pés longe do corpo · sente sobre uma almofada, deixe o peso dos joelhos agir, sem empurrar · lombar reta','2×30s'],
+        ['Alongamento de Glúteo (Figura 4 Deitado)','Tornozelo sobre o joelho oposto · puxe só até sentir o glúteo, sem trazer o joelho ao peito · se pinçar na frente do quadril, pule','2×30s/lado'],
+        ['Alongamento de Posterior (Deitado com Faixa)','Deitado, perna estendida para cima com faixa ou toalha no pé · outra perna dobrada no chão · lombar sem curvar','2×30s/lado'],
+        ['Alongamento de Quadríceps (Leve)','Em pé com apoio, calcanhar em direção ao glúteo só até leve tensão · quadril neutro · se incomodar o joelho, pule','2×20s/lado'],
+        ['Alongamento de Panturrilha (Parede)','Calcanhar no chão · perna de trás reta 30s e depois joelho levemente dobrado 30s · ajuda corrida e agachamento','2×30s/lado'] ]},
+      { t:'Superiores', c:'along', ex:[
+        ['Alongamento de Peitoral (Batente)','Antebraço no batente a 90°, gire o tronco para o lado oposto até sentir o peito · ombro baixo','2×30s/lado'],
+        ['Alongamento de Dorsal (Apoio no Rack)','Mãos na barra do rack na altura do quadril, leve o quadril para trás com a coluna neutra e relaxe o peso · sem arredondar a lombar','2×30s'],
+        ['Alongamento de Ombro Posterior (Braço Cruzado)','Braço cruzado à frente do peito, puxe com a outra mão · ombro baixo','2×30s/lado'],
+        ['Alongamento de Tríceps (Atrás da Cabeça)','Cotovelo para cima, mão desce pelas costas · puxe o cotovelo com a outra mão · sem arquear a lombar','2×30s/lado'],
+        ['Alongamento de Antebraço (Flexores e Extensores)','Braço estendido, palma para cima e depois para baixo · puxe os dedos devagar · bom depois de rosca inversa e punho','2×20s cada'],
+        ['Rotação Torácica em Pé','Pés na largura do quadril, braços cruzados ou bastão · gire o tronco devagar sem mover o quadril · expire ao girar','2×10/lado'],
+        ['Alongamento de Trapézio (Inclinação Lateral)','Incline a orelha em direção ao ombro, sem elevar o ombro · mão leve na cabeça, sem puxar','2×20s/lado'] ]}
+    ]},
   { key:'dom', d:'DOM', n:'Leve', color:C.corrida, dow:0,
     box:['Opcional · Cardio leve (40 min)','Baixo impacto e sem pressa, zona 2. Se estiver cansado, sem tempo ou a força caiu nas últimas sessões, pule e faça descanso total: a recuperação é onde o músculo se mantém em déficit.'],
     secs:[
@@ -222,7 +243,7 @@ const SUSP_INI = { t:'Descompressão — início', c:'lombar', mark:true, ex:[
   ['Suspensão na Barra','Alongamento · descomprime a coluna e abre os ombros · ombros relaxados, sem balançar','1×30–45s'] ]};
 const SUSP_FIM = { t:'Descompressão — final', c:'lombar', mark:true, ex:[
   ['Suspensão na Barra','Alongamento final · solta lombar, dorsal e ombros · respiração lenta','1×45–60s'] ]};
-DAYS.forEach(d => { if (d.secs.length) { d.secs.unshift(SUSP_INI); d.secs.push(SUSP_FIM); } });
+DAYS.forEach(d => { if (d.secs.length && !d.noSusp) { d.secs.unshift(SUSP_INI); d.secs.push(SUSP_FIM); } });
 
 const tabs = document.getElementById('tabs');
 const panels = document.getElementById('panels');
@@ -346,6 +367,23 @@ const EX = [
  [/aducao de punho|abducao de punho/, 'wrist', 'Antebraço apoiado, só o punho se move. Amplitude completa, carga leve e <b>sem tranco</b>.'],
  [/corrida|aquecimento|blocos|desaceleracao|cardio/, 'run', 'Zona 2: ritmo em que você consegue conversar. Se a frequência cardíaca passar da faixa, reduza <b>a inclinação ou a velocidade, uma de cada vez</b>. Aqueça 5 min e desacelere nos minutos finais.']
 ];
+EX.unshift(
+ [/balanco em quatro/, null, 'Quatro apoios, coluna <b>neutra</b> (nada de arredondar). Leve o quadril para trás devagar e volte. Pare antes de qualquer pinçada na frente do quadril. É um dos movimentos de mobilidade mais usados no FAI.'],
+ [/flexor do quadril/, null, 'Joelho de trás apoiado, tronco alto. <b>Contraia o glúteo e incline a pelve para trás</b> antes de avançar: a sensação deve ser na frente da coxa/quadril de trás, sem arquear a lombar (hérnia).'],
+ [/90\/90/, null, 'Sentado, uma perna à frente e outra ao lado, ambas a ~90°. Mantenha o tronco alto e incline <b>só um pouco</b>. Se pinçar na frente do quadril, apoie as mãos atrás e diminua a amplitude.'],
+ [/adutores/, null, 'Solas dos pés juntas, sentado sobre uma almofada para a lombar ficar reta. Deixe o <b>peso dos joelhos</b> agir, sem empurrar para baixo. Se pinçar na virilha, afaste mais os pés do corpo.'],
+ [/figura 4/, null, 'Deitado, tornozelo sobre o joelho oposto. Puxe a coxa de apoio só até <b>sentir o glúteo</b>. Não traga o joelho ao peito: essa posição (flexão + rotação) é justamente a que provoca o FAI. Pinçou? Pule.'],
+ [/posterior \(deitado/, null, 'Deitado, perna estendida para cima com faixa ou toalha. A outra perna fica dobrada com o pé no chão. Alonga o posterior <b>sem flexão de coluna</b>, melhor que tocar a ponta do pé sentado.'],
+ [/quadriceps \(leve/, null, 'Em pé com apoio, traga o calcanhar em direção ao glúteo só até <b>leve tensão</b>, joelhos juntos e quadril neutro (sem arquear). Se o joelho reclamar, pule.'],
+ [/panturrilha \(parede/, null, 'Mãos na parede, calcanhar de trás no chão. Perna reta alonga a panturrilha; dobrando levemente o joelho, o sóleo. Boa mobilidade de tornozelo ajuda o agachamento e reduz compensação no quadril.'],
+ [/peitoral \(batente/, null, 'Antebraço no batente com cotovelo a 90°. Gire o tronco para o lado oposto até sentir o peito, <b>sem elevar o ombro</b>.'],
+ [/dorsal \(apoio/, null, 'Mãos na barra do rack, leve o quadril para trás até o tronco ficar paralelo ao chão, coluna <b>neutra</b>. Relaxe o peso e sinta o dorsal abrir. Não afunde o quadril além de ~90° de flexão (FAI).'],
+ [/ombro posterior/, null, 'Braço cruzado na altura do peito, a outra mão puxa perto do cotovelo. Ombro para baixo, sem girar o tronco.'],
+ [/triceps \(atras/, null, 'Cotovelo para cima, mão desce pelas costas. A outra mão puxa o cotovelo suavemente. Costelas fechadas, sem arquear a lombar.'],
+ [/antebraco \(flexores/, null, 'Braço estendido, palma para cima: puxe os dedos para baixo. Depois palma para baixo e puxe os dedos para você. Sempre com o cotovelo estendido e sem dor.'],
+ [/rotacao toracica/, null, 'Pés na largura do quadril, braços cruzados no peito. Gire só o tronco, quadril parado. Expire ao girar. Mobiliza o meio das costas e alivia a lombar.'],
+ [/trapezio \(inclinacao/, null, 'Incline a orelha em direção ao ombro, mantendo o ombro baixo. Pode apoiar a mão levemente na cabeça, sem puxar.']
+);
 const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 
 function ik(a,b,l1,l2,hint){
@@ -406,7 +444,8 @@ const modal=document.getElementById('modal');
 function openEx(name,color){
   const key=norm(name);
   const hit=EX.find(r=>r[0].test(key));
-  const anim=hit?ANIM[hit[1]]:ANIM.hipo;
+  const anim=hit?(hit[1]===null?null:ANIM[hit[1]]):ANIM.hipo;
+  document.querySelector('.stage').style.display=anim?'':'none';
   modal.style.setProperty('--c',color);
   document.getElementById('m-title').textContent=name;
   document.getElementById('m-cue').innerHTML=hit?hit[2]:'Execução controlada, sem dor. Se algo incomodar, reduza a amplitude ou a carga.';
@@ -415,7 +454,7 @@ function openEx(name,color){
   document.getElementById('m-gif').href='https://www.google.com/search?tbm=isch&tbs=itp:animated&q='+q+'+exercício+gif';
   modal.classList.add('open');
   document.body.style.overflow='hidden';
-  play(anim,color);
+  if(anim) play(anim,color); else cancelAnimationFrame(raf);
 }
 function closeEx(){ modal.classList.remove('open'); document.body.style.overflow=''; cancelAnimationFrame(raf); }
 document.getElementById('m-x').onclick=closeEx;
