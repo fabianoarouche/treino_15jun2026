@@ -1,1 +1,1 @@
-Treino de Fabiano Arouche. Semana atual (desde 17/12/2026): Superior 1, Inferior 1, cardio zona 2, Superior 2, Inferior 2, cardio zona 2 e cardio leve no domingo. Suspensão na barra no início e no fim de cada dia.
+Treino de Fabiano Arouche. Semana atual (desde 18/12/2026): Superior 1 + cardio, Inferior 1, cardio zona 2 (60 min), Superior 2 + cardio, Inferior 2, corrida em jejum no sábado e cardio leve opcional no domingo. Suspensão na barra no início e no fim de cada dia.

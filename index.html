@@ -100,8 +100,8 @@ const C = { push:'#c8f54a', pull:'#4af5c8', legs:'#f5a04a', arms:'#c44af5', core
 
 // ex: [nome, dica, volume]
 const DAYS = [
-  { key:'seg', d:'SEG', n:'Sup 1', color:C.push, dow:1,
-    box:['Superior 1 · Empurrar + antebraço','~60 min. Fase de manutenção: carga pesada nos básicos (1–2 reps sobrando) e isoladores perto da falha. Suspensão na barra no início e no fim. Sem cardio hoje.'],
+  { key:'seg', d:'SEG', n:'Sup 1 🏃', color:C.push, dow:1,
+    box:['Superior 1 · Empurrar + antebraço','~60 min. Fase de manutenção: carga pesada nos básicos (1–2 reps sobrando) e isoladores perto da falha. Suspensão na barra no início e no fim. Depois, 40 min de cardio zona 2.'],
     secs:[
       { t:'Peitoral inferior — foco principal', c:'push', ex:[
         ['Paralelas (foco peito)','Corpo inclinado p/ frente · pegada aberta','3×máx'],
@@ -119,7 +119,9 @@ const DAYS = [
       { t:'Antebraço', c:'arms', ex:[
         ['Rosca Inversa (Barra V)','Semi-pronação · pegada ainda descansada hoje','2×12–15'] ]},
       { t:'Lombar', c:'lombar', mark:true, ex:[
-        ['Extensão Lombar (Máquina)','Eretores · amplitude curta e controlada','2×15'] ]}
+        ['Extensão Lombar (Máquina)','Eretores · amplitude curta e controlada','2×15'] ]},
+      { t:'Cardio — depois do treino', c:'corrida', mark:true, ex:[
+        ['Cardio Zona 2','Esteira inclinada (5,0–5,5 km/h, 6–10%), elíptico ou bicicleta · ritmo de conversa · se a FC passar da zona 2, reduza inclinação ou velocidade, uma de cada vez','40 min'] ]}
     ]},
   { key:'ter', d:'TER', n:'Inf 1', color:C.legs, dow:2,
     box:['Inferior 1 · Quadríceps','Dia de perna mais pesado, ~55–60 min. Fase de manutenção: carga pesada nos básicos (1–2 reps sobrando) e volume reduzido. Sempre para antes da paralela. Sem cardio hoje.'],
@@ -141,7 +143,7 @@ const DAYS = [
         ['Bird Dog','Segura 2–3s no topo · multífido · estabilidade com a hérnia (dia pesado de perna: sem máquina)','2×10/lado'] ]}
     ]},
   { key:'qua', d:'QUA', n:'Cardio', color:C.corrida, dow:3,
-    box:['Cardio · Zona 2','Zona 2: dá para falar frases inteiras (esforço 3–4 de 10). Estimativa 107–125 bpm; confirme sua faixa no app Treino do iPhone, em Zonas de frequência cardíaca. Comece com 45 min no total (35 no bloco principal) nas 2 primeiras semanas e suba para 60 se energia e força estiverem bem. Suspensão na barra no início e no fim.'],
+    box:['Cardio · Zona 2','Zona 2: dá para falar frases inteiras (esforço 3–4 de 10). Estimativa 107–125 bpm; confirme sua faixa no app Treino do iPhone, em Zonas de frequência cardíaca. Total de 60 min (5 + 50 + 5). Nas 2 primeiras semanas comece com 45 min (35 no bloco principal) e suba para 60 se energia e força na musculação estiverem bem. Suspensão na barra no início e no fim.'],
     secs:[
       { t:'Aquecimento', c:'corrida', mark:true, ex:[
         ['Aquecimento','Caminhada leve · a frequência cardíaca sobe aos poucos','5 min'] ]},
@@ -150,8 +152,8 @@ const DAYS = [
       { t:'Fechamento', c:'corrida', mark:true, ex:[
         ['Desaceleração','Caminhada até a frequência cardíaca baixar','5 min'] ]}
     ]},
-  { key:'qui', d:'QUI', n:'Sup 2', color:C.pull, dow:4,
-    box:['Superior 2 · Puxar + bíceps','~60 min. Barra fixa volta pesada, descida em 3s. Faça uma série de aquecimento. Se o ombro reclamar, comece com Australian Pull-Up. Suspensão na barra no início e no fim. Sem cardio hoje.'],
+  { key:'qui', d:'QUI', n:'Sup 2 🏃', color:C.pull, dow:4,
+    box:['Superior 2 · Puxar + bíceps','~60 min. Barra fixa volta pesada, descida em 3s. Faça uma série de aquecimento. Se o ombro reclamar, comece com Australian Pull-Up. Suspensão na barra no início e no fim. Depois, 40 min de cardio zona 2.'],
     secs:[
       { t:'V-shape — dorsal', c:'pull', ex:[
         ['Barra Fixa Aberta','Pegada larga · descida em 3s','4×máx'],
@@ -167,7 +169,9 @@ const DAYS = [
         ['Adução de Punho (Halter)','Flexão ulnar','2×15'],
         ['Abdução de Punho (Halter)','Extensão ulnar','2×15'] ]},
       { t:'Lombar + estabilização', c:'lombar', mark:true, ex:[
-        ['Bird Dog','Segura 3s no topo · multífido · hérnia','2×10/lado'] ]}
+        ['Bird Dog','Segura 3s no topo · multífido · hérnia','2×10/lado'] ]},
+      { t:'Cardio — depois do treino', c:'corrida', mark:true, ex:[
+        ['Cardio Zona 2','Esteira inclinada (5,0–5,5 km/h, 6–10%), elíptico ou bicicleta · ritmo de conversa · se a FC passar da zona 2, reduza inclinação ou velocidade, uma de cada vez','40 min'] ]}
     ]},
   { key:'sex', d:'SEX', n:'Inf 2', color:C.legs, dow:5,
     box:['Inferior 2 · Posterior, panturrilha e core','Mais curto (~35 min). Foco em posterior e panturrilha; quadríceps já foi coberto no Inferior 1. Volume reduzido, carga mantida.'],
@@ -185,27 +189,28 @@ const DAYS = [
       { t:'Lombar', c:'lombar', mark:true, ex:[
         ['Extensão Lombar (Máquina)','Eretores · amplitude controlada · sem forçar no final','2×15'] ]}
     ]},
-  { key:'sab', d:'SÁB', n:'Cardio', color:C.corrida, dow:6,
-    box:['Cardio · Zona 2','Mesma regra de quarta-feira: ritmo de conversa, FC na zona 2. Se quiser variar, caminhada/trote leve no calçadão, desde que a FC fique na zona 2. No máximo 1 sessão forte por semana, e ela não conta como zona 2.'],
+  { key:'sab', d:'SÁB', n:'Corrida', color:C.corrida, dow:6,
+    box:['Corrida em jejum · de manhã cedo','Treine cedo para ter ~24 h desde o Inferior 2 (sexta). Jejum só em ritmo fácil ou moderado, até uns 50 min: se virar treino forte ou tiros, coma antes (banana + café ou um pouco de whey, 20–30 min antes). Panturrilha e posterior ainda estão cansados da sexta: nas primeiras semanas, sem tiros, aquecimento bem feito e, se a panturrilha estiver dura, ande mais do que corra. Hidrate-se antes. Pode trocar o dia da corrida (ex.: quinta): aí a musculação desliza para frente, na mesma ordem.'],
     secs:[
       { t:'Aquecimento', c:'corrida', mark:true, ex:[
-        ['Aquecimento','Caminhada leve · a frequência cardíaca sobe aos poucos','5 min'] ]},
-      { t:'Zona 2 — ritmo de conversa', c:'corrida', mark:true, ex:[
-        ['Cardio Zona 2','Esteira inclinada, elíptico, bicicleta ou calçadão em ritmo leve. A FC manda: se passar da zona 2, reduza a inclinação ou a velocidade, uma coisa de cada vez.','35–50 min'] ]},
+        ['Aquecimento','Caminhada rápida + mobilidade de quadril e tornozelo · panturrilha solta antes de correr','5–8 min'] ]},
+      { t:'Corrida — rumo aos 5 km contínuos', c:'corrida', mark:true, ex:[
+        ['Blocos de corrida / caminhada','Hoje: 2,5 km correndo + 2,5 km andando, em blocos, com 1 min de caminhada entre eles · esforço 4–5 de 10','~5 km'],
+        ['Regra de progressão','Até +10% por semana em distância ou tempo · confirme com a fisioterapeuta','—'] ]},
       { t:'Fechamento', c:'corrida', mark:true, ex:[
-        ['Desaceleração','Caminhada até a frequência cardíaca baixar','5 min'] ]}
+        ['Desaceleração','Caminhada até a frequência cardíaca baixar · alongue panturrilha e posterior','5 min'] ]}
     ]},
   { key:'dom', d:'DOM', n:'Leve', color:C.corrida, dow:0,
-    box:['Cardio leve · Zona 2','Baixo impacto e sem pressa. Se estiver cansado ou a força caiu nas últimas sessões, troque por descanso total: a recuperação é onde o músculo se mantém em déficit.'],
+    box:['Opcional · Cardio leve (40 min)','Baixo impacto e sem pressa, zona 2. Se estiver cansado, sem tempo ou a força caiu nas últimas sessões, pule e faça descanso total: a recuperação é onde o músculo se mantém em déficit.'],
     secs:[
       { t:'Aquecimento', c:'corrida', mark:true, ex:[
         ['Aquecimento','Caminhada leve · a frequência cardíaca sobe aos poucos','5 min'] ]},
       { t:'Zona 2 — ritmo de conversa', c:'corrida', mark:true, ex:[
-        ['Cardio Zona 2','Caminhada no calçadão ou bicicleta leve. Esforço 3 de 10, sem inclinação forte.','35–50 min'] ]},
+        ['Cardio Zona 2','Caminhada no calçadão ou bicicleta leve. Esforço 3 de 10, sem inclinação forte.','30 min'] ]},
       { t:'Fechamento', c:'corrida', mark:true, ex:[
         ['Desaceleração','Caminhada até a frequência cardíaca baixar','5 min'] ]}
     ],
-    extra:['Regras da fase (déficit calórico)','Proteína: 1,6–2,2 g/kg por dia, comendo a proteína primeiro em cada refeição. Carga: mantenha pesado nos básicos, o volume é que foi reduzido. Se a força cair em 2 sessões seguidas, ou o peso cair mais de 1 kg por semana, aumente um pouco as calorias antes de mexer na musculação. Acompanhe o ritmo de perda com um nutricionista.']}
+    extra:['Regras da fase (déficit calórico)','Proteína: 1,6–2,2 g/kg por dia, comendo a proteína primeiro em cada refeição. Carga: mantenha pesado nos básicos, o volume é que foi reduzido. Se a força cair em 2 sessões seguidas, ou o peso cair mais de 1 kg por semana, aumente um pouco as calorias antes de mexer na musculação. Se trocar o dia da corrida, empurre a musculação mantendo a ordem (Sup 1, Inf 1, Sup 2, Inf 2), sem juntar dois treinos no mesmo dia e sem perna pesada logo depois de corrida forte. Acompanhe o ritmo de perda com um nutricionista.']}
 ];
 
 // Suspensão na barra = alongamento no início e no fim de todo dia de treino (musculação e cardio)
