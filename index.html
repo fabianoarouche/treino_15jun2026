@@ -176,7 +176,7 @@ const DAYS = [
         ['Cardio Zona 2','Esteira inclinada (5,0–5,5 km/h, 6–10%), elíptico ou bicicleta · ritmo de conversa · se a FC passar da zona 2, reduza inclinação ou velocidade, uma de cada vez','40 min'] ]}
     ]},
   { key:'sex', d:'SEX', n:'Inf 2 🏃', color:C.legs, dow:5,
-    box:['Inferior 2 · Posterior, panturrilha e core','Mais curto (~35 min). Foco em posterior e panturrilha; quadríceps já foi coberto no Inferior 1. Volume reduzido, carga mantida. Depois, 25 min de cardio leve (sábado cedo é corrida).'],
+    box:['Inferior 2 · Posterior, panturrilha e core','Mais curto (~35 min). Foco em posterior e panturrilha; quadríceps já foi coberto no Inferior 1. Volume reduzido, carga mantida. Inclui 3 exercícios de estabilidade do quadril para o FAI. Depois, 25 min de cardio leve (sábado cedo é corrida).'],
     secs:[
       { t:'Posterior de coxa', c:'legs', ex:[
         ['Cadeira Flexora Deitada','Controlar a descida · sem carga na coluna','3×10–12'],
@@ -184,6 +184,10 @@ const DAYS = [
       { t:'Panturrilha — 2a sessão', c:'pant', ex:[
         ['Panturrilha em Pé (Máquina ou Smith)','Gastrocnêmio · amplitude máxima','3×12'],
         ['Panturrilha Sentado (Máquina)','Sóleo · joelho dobrado','2×15'] ]},
+      { t:'Estabilidade do quadril — FAI', c:'firmeza', ex:[
+        ['Copenhagen Plank (Prancha Lateral no Banco)','Perna de cima apoiada no banco, suba o quadril · comece com o joelho de cima apoiado (alavanca curta) · corpo em linha · adutores e core','2×15–20s/lado'],
+        ['Abdução em Pé (Cabo)','Tornozelo na caneleira, afaste a perna de lado sem inclinar o tronco · segure no apoio · glúteo médio, sem balançar','2×12/lado'],
+        ['Elevação de Joelho em Pé (Isometria)','Em pé, leve o joelho só até a altura do quadril e segure 3s · não passe de 90° · flexor do quadril sem flexão profunda','2×10/lado'] ]},
       { t:'Core — força sem volume', c:'core', mark:true, ex:[
         ['Prancha Abdominal','Estabilização profunda','3×45s'],
         ['Dead Bug','Transverso e oblíquos · sem carga axial','3×10/lado'],
@@ -383,6 +387,11 @@ EX.unshift(
  [/antebraco \(flexores/, null, 'Braço estendido, palma para cima: puxe os dedos para baixo. Depois palma para baixo e puxe os dedos para você. Sempre com o cotovelo estendido e sem dor.'],
  [/rotacao toracica/, null, 'Pés na largura do quadril, braços cruzados no peito. Gire só o tronco, quadril parado. Expire ao girar. Mobiliza o meio das costas e alivia a lombar.'],
  [/trapezio \(inclinacao/, null, 'Incline a orelha em direção ao ombro, mantendo o ombro baixo. Pode apoiar a mão levemente na cabeça, sem puxar.']
+);
+EX.unshift(
+ [/copenhagen/, null, 'Perna de cima apoiada no banco, perna de baixo solta. Suba o quadril alinhando o corpo. Se for difícil, <b>apoie o joelho de cima no banco</b> (alavanca curta). Trabalha adutores e core, importante para estabilizar o quadril no FAI.'],
+ [/abducao em pe/, null, 'Em pé com apoio, caneleira no tornozelo. Afaste a perna <b>de lado</b>, sem inclinar o tronco nem rodar o pé para cima. Sobe devagar e desce em 2–3 s. Fortalece o glúteo médio.'],
+ [/elevacao de joelho/, null, 'Em pé, leve o joelho só até a <b>altura do quadril</b> e segure 3 s. Não passe de ~90° de flexão (é a posição que pinça no FAI). Tronco alto, sem inclinar para trás.']
 );
 const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 
